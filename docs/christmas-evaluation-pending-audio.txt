@@ -1,2 +1,12 @@
 CHRISTMAS EVALUATION · YEAR 1
-All 256 prompts have audio clips. The complete script is in december-evaluation-all-lines.txt.
+Nine prompts still use dedicated synthetic clips. These are the lines to record if you want to replace them.
+
+Which is taller?
+Which is shorter?
+How long is this pencil in centimetres?
+Tap the numbers from smallest to largest.
+Who is third?
+The runner in the red shirt is in which place?
+The runner in the blue shirt is in which place?
+The runner in the green shirt is in which place?
+The runner in the purple shirt is in which place?
