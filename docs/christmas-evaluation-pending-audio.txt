@@ -1,11 +1,2 @@
 CHRISTMAS EVALUATION · YEAR 1
-Eight prompts still use dedicated synthetic clips. These are the lines to record if you want to replace them.
-
-Which is taller?
-Which is shorter?
-Tap the numbers from smallest to largest.
-Who is third?
-The runner in the red shirt is in which place?
-The runner in the blue shirt is in which place?
-The runner in the green shirt is in which place?
-The runner in the purple shirt is in which place?
+All 256 prompts have verified clips from the supplied recordings.
