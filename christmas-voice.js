@@ -200,7 +200,7 @@
   "is the kite to the left or to the right of the teddy bear?": "09-18",
   "which is taller?": "10-01-uk",
   "which is shorter?": "10-02-uk",
-  "how long is this pencil in centimetres?": "11-01-uk",
+  "how long is this pencil in centimetres?": "11-01-recorded",
   "tap the numbers from smallest to largest.": "12-01-uk",
   "who is third?": "13-01-uk",
   "the runner in the red shirt is in which place?": "14-01-uk",
