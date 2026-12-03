@@ -90,6 +90,6 @@ test('Christmas Evaluation has a playing audio clip for every spoken prompt',()=
  assert.equal(prompts.size,256);
  for(const prompt of prompts){
   assert.ok(window.BMChristmasVoice.play(prompt,()=>assert.fail(prompt),player),prompt);
-  assert.ok(fs.statSync(path.join(root,player.src)).size>1000,prompt);
+  assert.ok(fs.statSync(path.join(root,player.src.split('?')[0])).size>1000,prompt);
  }
 });

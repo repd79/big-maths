@@ -271,7 +271,7 @@
     const clip = clips[key];
     if (!clip || typeof Audio !== 'function') return false;
     audio = player ?? audio ?? new Audio();
-    audio.src = 'assets/evaluation/voice/' + clip + '.mp3';
+    audio.src = 'assets/evaluation/voice/' + clip + '.mp3?v=3.5.21';
     const current = ++playback;
     audio.play().catch(() => {
       if (current === playback) fallback();
