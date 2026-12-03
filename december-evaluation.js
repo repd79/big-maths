@@ -1,9 +1,15 @@
 const BMDecember = (() => {
   const title = 'December Evaluation';
   const id = 'december-evaluation';
-  const questionCount = 15;
+  const questionCount = 17;
   const colours = ['Red', 'Blue', 'Green', 'Purple'];
   const places = ['First', 'Second', 'Third', 'Last'];
+  const animals = ['Cat', 'Dog', 'Rabbit'];
+  const heightPairs = [
+    {taller:'Tree', shorter:'Flower'},
+    {taller:'Blue bottle', shorter:'Orange bottle'},
+    {taller:'Horse', shorter:'Cow'}
+  ];
   const coinLabel = cents => cents >= 100 ? '€' + cents / 100 : cents + 'c';
   const priceLabel = cents => cents >= 100 ? '€' + (cents / 100).toFixed(2) : coinLabel(cents);
   const sumCoins = coins => coins.reduce((sum, coin) => sum + Number(coin.split(':')[0]), 0);
@@ -27,16 +33,21 @@ const BMDecember = (() => {
     const lower = between(3,14), upper = lower + between(2,5);
     const larger = between(13,20), smaller = between(10,larger-1);
     const pair = between(1,6);
-    const race = (position, reverse = false) => {
+    const race = (position, raceKind, reverse = false) => {
       const racers = shuffle(colours);
-      const car = racers[position];
-      const prompt = reverse ? 'What place is the '+car.toLowerCase()+' car in?'
-        : 'Which car is '+places[position].toLowerCase()+'?';
-      return choice('ordinal',prompt,reverse?places[position]:car,reverse?places:shuffle(colours),
-        {racers, lanes:shuffle(racers), optionStyle:reverse?null:'car'});
+      const colour = racers[position];
+      const prompt = reverse
+        ? 'The runner in the '+colour.toLowerCase()+' shirt is in which place?'
+        : (raceKind==='car'?'Which car is ':'Who is ')+places[position].toLowerCase()+'?';
+      return choice('ordinal',prompt,reverse?places[position]:colour,reverse?places:shuffle(colours),
+        {racers, lanes:shuffle(racers), raceKind, optionStyle:reverse?null:'racer'});
     };
-    const hands = shuffle(['Blue cuff','Orange cuff']), side = between(0,1);
-    const objects = shuffle(['Tree','Flower']), tall = between(0,1);
+    const hands = ['Left hand','Right hand'], handSide = between(0,1);
+    const animalRow = shuffle(animals), animalSide = between(0,1);
+    const relationRow = shuffle(animals);
+    const catPosition = relationRow.indexOf('Cat'), dogPosition = relationRow.indexOf('Dog');
+    const heightPair = pick(heightPairs), shorter = between(0,1);
+    const objects = shuffle([heightPair.taller,heightPair.shorter]);
     const size = between(3,9);
     const order = shuffle([between(1,6),between(7,12),between(13,20)]);
     const sorted = [...order].sort((x,y)=>x-y);
@@ -65,20 +76,25 @@ const BMDecember = (() => {
         lower+1,{acceptRange:[lower,upper],
           answerText:upper-lower===2?String(lower+1):'Any whole number from '+(lower+1)+' to '+(upper-1)}),
       choice('greater','Which number is bigger?',larger,shuffle([smaller,larger])),
-      race(0),
+      race(0,'car'),
       q('bond-seven',pair+' + ? = 7',7-pair,{equationParts:[String(pair),'+',null,'=','7'],say:pair+' plus what equals seven?'}),
       q('subtraction',top+' − '+take+' =',top-take,{say:top+' minus '+take}),
-      choice('left-right','Which hand is on the '+(side===0?'left':'right')+'?',hands[side],hands,{optionStyle:'hand'}),
-      choice('height','Which is taller?',objects[tall],objects,{heights:objects.map((_,i)=>i===tall?100:54),optionStyle:'height'}),
+      choice('left-right','Which hand is on the '+(handSide===0?'left':'right')+'?',hands[handSide],hands,{optionStyle:'hand'}),
+      choice('left-right','Which animal is just to the '+(animalSide===0?'left':'right')+' of the '+animalRow[1].toLowerCase()+'?',
+        animalRow[animalSide*2],animalRow,{optionStyle:'animal'}),
+      choice('left-right','Is the cat to the left or to the right of the dog?',
+        catPosition<dogPosition?'Left':'Right',['Left','Right'],{animalScene:relationRow}),
+      choice('height','Which is '+(shorter?'shorter':'taller')+'?',shorter?heightPair.shorter:heightPair.taller,
+        objects,{heights:objects.map(name=>name===heightPair.taller?100:heightPair.taller==='Horse'?76:51),optionStyle:'height'}),
       q('measurement','How long is this pencil in centimetres?',size,{ruler:size}),
       q('ordering','Order these numbers: '+order.join(', '),sorted.join(' → '),{
         instruction:'Tap the numbers from smallest to largest.',
         say:'Tap the numbers from smallest to largest.',
         order:order.map(String),parts:sorted.map(n=>({a:String(n)}))
       }),
-      race(2),
-      race(1,true),
-      race(3),
+      race(2,'runner'),
+      race(1,'runner',true),
+      race(3,'runner'),
       payment,
       q('change','The '+changeItem+' costs '+bought+' cents. You pay with a twenty-cent coin. How much change do you get in cents?',20-bought,
         {purchase:changeItem,coinPrice:bought,paid:20})

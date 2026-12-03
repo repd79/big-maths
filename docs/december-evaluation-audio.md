@@ -15,13 +15,15 @@ Read the words in the “Voice” column only. Replace bracketed words with the 
 | 05 · Make seven | [number] plus what equals seven? | Three plus what equals seven? |
 | 06 · Subtraction | [first number] minus [second number] | Eighteen minus five |
 | 07 · Left and right | Which hand is on the [left or right]? | Which hand is on the left? / Which hand is on the right? |
-| 08 · Height | Which is taller? | |
-| 09 · Measurement | How long is this pencil in centimetres? | |
-| 10 · Order | Tap the numbers from smallest to largest. | |
-| 11 · Third | Which car is third? | |
-| 12 · Name the position | What place is the [colour] car in? | What place is the red car in? |
-| 13 · Last | Which car is last? | |
-| 14 · Exact payment | Tap the euro coins you need to pay exactly. | |
-| 15 · Change | The [item] costs [price] cents. You pay with a twenty-cent coin. How much change do you get in cents? | The pencil costs fifteen cents. You pay with a twenty-cent coin. How much change do you get in cents? |
+| 08 · Choose an animal | Which animal is just to the [left or right] of the [animal]? | Which animal is just to the right of the dog? |
+| 09 · Describe a position | Is the cat to the left or to the right of the dog? | |
+| 10 · Height | Which is [taller or shorter]? | Which is taller? / Which is shorter? |
+| 11 · Measurement | How long is this pencil in centimetres? | |
+| 12 · Order | Tap the numbers from smallest to largest. | |
+| 13 · Third | Who is third? | |
+| 14 · Name the position | The runner in the [colour] shirt is in which place? | The runner in the red shirt is in which place? |
+| 15 · Last | Who is last? | |
+| 16 · Exact payment | Tap the euro coins you need to pay exactly. | |
+| 17 · Change | The [item] costs [price] cents. You pay with a twenty-cent coin. How much change do you get in cents? | The pencil costs fifteen cents. You pay with a twenty-cent coin. How much change do you get in cents? |
 
-Track 12 uses red, blue, green or purple. Track 15 uses sticker, apple, pencil or notebook and prices from eleven to eighteen cents. The assessment makes new combinations each round. The app currently uses its English reading voice for all 15 prompts.
+Track 08 uses cat, dog or rabbit. Track 14 uses red, blue, green or purple. Track 17 uses sticker, apple, pencil or notebook and prices from eleven to eighteen cents. Each round generates new combinations. The app currently uses its English reading voice for all 17 prompts.

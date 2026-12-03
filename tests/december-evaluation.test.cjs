@@ -39,3 +39,21 @@ test('exact payment accepts distinct physical coins of the same denomination, wh
   assert.equal(Number(change.a),change.paid-change.coinPrice);
  }
 });
+
+test('position, direction and height answers match the illustrated arrangement',()=>{
+ const heightPairs=new Set();
+ for(let i=0;i<80;i++){
+  const questions=evaluation.build();
+  const races=questions.filter(q=>q.skill==='ordinal');
+  assert.deepEqual(races.map(q=>q.raceKind),['car','runner','runner','runner']);
+  const [hand,neighbor,relative]=questions.filter(q=>q.skill==='left-right');
+  assert.equal(hand.a,hand.q.includes('left')?'Left hand':'Right hand');
+  assert.equal(neighbor.a,neighbor.choices[neighbor.q.includes('left')?0:2]);
+  assert.equal(relative.a,relative.animalScene.indexOf('Cat')<relative.animalScene.indexOf('Dog')?'Left':'Right');
+  const heights=questions.find(q=>q.skill==='height');
+  const answer=heights.heights[heights.choices.indexOf(heights.a)];
+  assert.equal(answer,heights.q.includes('shorter')?Math.min(...heights.heights):Math.max(...heights.heights));
+  heightPairs.add([...heights.choices].sort().join(','));
+ }
+ assert.equal(heightPairs.size,3);
+});
