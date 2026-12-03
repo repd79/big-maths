@@ -53,6 +53,7 @@ test('position, direction and height answers match the illustrated arrangement',
   const races=questions.filter(q=>q.skill==='ordinal');
   assert.deepEqual(races.map(q=>q.raceKind),['car','runner','runner','runner']);
   const [hand,neighbor,relative]=questions.filter(q=>q.skill==='left-right');
+  assert.deepEqual(hand.positionScene,['Hand A','Hand B']);
   assert.equal(hand.a,hand.positionScene[hand.q.includes('left')?0:1]);
   assert.equal(neighbor.a,neighbor.positionScene[neighbor.q.includes('left')?0:2]);
   const [,subject,reference]=relative.q.match(/^Is the (.+?) to the left or to the right of the (.+)\?$/);

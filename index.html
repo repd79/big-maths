@@ -113,10 +113,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 .box.unclear{background:#fff1d4;border-color:var(--warn)}
 .box .bd{position:absolute;left:6px;top:2px;font-size:22px;font-weight:900;pointer-events:none;line-height:1.1}
 .box.ok .bd{color:var(--ok)}.box.bad .bd{color:var(--bad)}.box.unclear .bd{color:var(--warn)}
-.box .clr{position:absolute;right:4px;top:4px;width:34px;height:34px;border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;line-height:1;color:var(--brand-d);font-size:17px;font-weight:900;display:none;align-items:center;justify-content:center;z-index:2;cursor:pointer;touch-action:manipulation}
-.box.has:not(.locked) .clr{display:flex}
-#sums .box.exam-clear .clr{pointer-events:auto;width:34px;height:34px;right:3px;top:3px;background:transparent;border:0;border-radius:0;box-shadow:none;cursor:pointer;touch-action:manipulation}
-#sums .box.exam-clear .clr:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.clr{width:34px;height:28px;border:0;border-radius:6px;background:transparent;box-shadow:none;padding:0;line-height:1;color:var(--brand-d);font-size:17px;font-weight:900;display:none;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.clr:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#clic .box:not(.kp):not([hidden]){overflow:visible;margin-block-end:30px}
+#clic .box .clr{position:absolute;inset:auto 0 auto auto;top:calc(100% + 3px)}
+#clic .box.has:not(.locked):not(.kp) .clr{display:flex}
+.beat-prompt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;flex:none;min-width:0}
+.beat-prompt:has(+.box:not(.kp)) .clr{display:flex;visibility:hidden;height:22px}
+.beat-prompt:has(+.box.has:not(.locked):not(.kp)) .clr{visibility:visible}
+.christmas-audio-row:not([hidden]){display:flex;align-items:center;gap:.65em;font-weight:700}
+.christmas-audio-row input{width:1.3em;height:1.3em;flex:none;accent-color:var(--brand-d)}
 .box .rv{position:absolute;right:8px;bottom:4px;font-weight:900;font-size:24px;color:var(--ok);background:rgba(255,255,255,.85);border-radius:8px;padding:0 8px;pointer-events:none;display:none}
 .box.show-rv .rv{display:block}
 .oval{border-radius:50%}
@@ -457,9 +463,9 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
 .worksheet-source{font-size:14px;font-weight:600;color:#665285;text-underline-offset:3px}#setModal .setcard{border:1px solid #d3dfc8;border-radius:26px;box-shadow:0 14px 70px #193f2f30;padding:24px;background:#fafcf6}#setModal h2{font-family:var(--title);font-size:28px;color:#35553b}#setModal .row{padding-bottom:12px;border-bottom:1px solid #e3eadc}#setModal .row>.lab,#setModal .row>label{font-size:17px}.xbtn{border:1px solid #d9e4d0;border-radius:22px;box-shadow:0 4px 0 #dce5d4}.xbtn .xt{color:#35553b}.stats-card{border-width:1px!important;box-shadow:0 14px 70px #193f2f30}#firstRun .install-panel summary{font-weight:650;font-size:16px;cursor:pointer}.brandrow .brand-mascot{transform:scale(1.25)}
 #home #goGames,#home #goExtra{grid-column:auto}.worksheet-choice{display:block}.worksheet-heading{cursor:pointer;list-style:none}.worksheet-heading::-webkit-details-marker{display:none}.worksheet-heading>div{flex:1}.worksheet-change{font-size:13px;font-weight:700;color:#665285;background:#eee8f4;border-radius:9px;padding:7px 9px}.worksheet-options{display:grid;gap:12px;margin-top:14px}.worksheet-choice:not([open]) .worksheet-options{display:none}.worksheet-heading p{margin-bottom:0}.worksheet-choice[open]{box-shadow:0 4px 0 #dce5d4}
 </style>
-<link rel="stylesheet" href="maths-games.css?v=3.5.16">
+<link rel="stylesheet" href="maths-games.css?v=3.5.19">
 <link rel="preload" href="assets/fonts/nunito-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="premium-ui.css?v=3.5.16">
+<link rel="stylesheet" href="premium-ui.css?v=3.5.19">
 </head>
 <body>
 
@@ -468,7 +474,7 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
   <div class="frame"></div>
   <div class="wrap">
     <div class="home-heading"><div class="home-brand"><div class="brandrow"><div class="pipwrap" id="homePip"></div><div class="brand" id="homeBrand"></div></div>
-    <button class="home-ver-pill" id="verBadge" title="Reload latest version">v3.5.16</button></div>
+    <button class="home-ver-pill" id="verBadge" title="Reload latest version">v3.5.19</button></div>
     <div class="settings">
       <div class="profile-course-grid">
       <div class="row"><label class="lab" for="childProfile">Who’s playing?</label><div class="profile-controls"><select id="childProfile" aria-label="Player"></select><button class="btn" id="addProfile" aria-label="Add another child" title="Add another child">+</button></div></div>
@@ -528,6 +534,7 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
   <div class="topbar">
     <button class="btn" id="clicBack"><span data-i="back"></span>Home</button>
     <div class="chips" id="clicChips"></div>
+    <button class="btn" type="button" id="christmasSoundToggle" hidden></button>
     <div class="spacer"></div>
     <div class="dots" id="dots"></div>
   </div>
@@ -600,13 +607,14 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
 
 
 
-<audio id="christmasBells" preload="none" src="assets/evaluation/christmas-bells.mp3"></audio>
+<audio id="christmasAudio" preload="none" data-intro="assets/evaluation/christmas-jingle.mp3"></audio>
 <dialog class="setup-dialog launch-dialog" id="roundSetup" aria-labelledby="roundTitle">
  <div class="setup-welcome"><img id="roundArt" src="assets/icons/clock.webp" alt=""><h2 id="roundTitle">Ready to play?</h2></div>
  <p id="roundSubtitle"></p>
  <div class="setup-choices round-modes"><button id="roundPractice" aria-pressed="true"><img class="setup-art" src="assets/icons/pencil.webp" alt=""><b>Practice</b><small>Get feedback as you go and have another try.</small></button><button id="roundExam" aria-pressed="false"><img class="setup-art" src="assets/icons/practice.webp" alt=""><b>Exam</b><small>Finish the whole round, then review your answers.</small></button></div>
  <p id="roundRecognitionNote" class="hint"></p>
  <div id="roundTimer"><label for="timeWheel"><b>Time for this round</b></label><div class="timer-control"><div class="time-wheel" id="timeDial"><img src="assets/icons/clock.webp" alt=""><span class="wheel-hand"></span></div><div><output id="roundTime" for="timeWheel"></output><p id="roundTimeDetail"></p></div></div><input type="range" id="timeWheel" min="0" max="11" step="1" aria-label="Round duration"><div class="wheel-labels"><span>Course default</span><span>2×</span><span>No timer</span></div><p>Your default stays in Settings. This change is just for this round.</p></div>
+ <label id="christmasAudioRow" class="christmas-audio-row" hidden><input type="checkbox" id="christmasAudioSwitch" checked> Intro music and automatic reading</label>
  <p id="clicTimingNote" hidden>There is no fixed time limit. Take time to think.</p>
  <div class="launch-actions"><button class="btn" id="roundCancel"><span data-i="back"></span>Back</button><button class="btn primary" id="roundPlay"><span data-i="play"></span>Let's play</button></div>
 </dialog>
@@ -641,7 +649,7 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
         <div class="sw"><span class="l" id="lOff">Leave as written</span><label class="switch green"><input type="checkbox" id="swAuto" aria-label="Handwriting recognition"><i></i></label><span class="l" id="lOn">Read my numbers</span></div>
         <div class="hint" id="hintAuto"></div></div>
       <div class="row"><div class="lab">Default timer</div><div class="seg" id="segTime"></div></div>
-  <div class="row"><div class="lab">Version</div><div style="font-weight:900;color:var(--brand-d);display:flex;align-items:center;gap:8px"><span>v3.5.16</span> <span style="font-size:13px;color:#55705a;font-weight:700">(2026-12-03 · Christmas Evaluation)</span></div></div>
+  <div class="row"><div class="lab">Version</div><div style="font-weight:900;color:var(--brand-d);display:flex;align-items:center;gap:8px"><span>v3.5.19</span> <span style="font-size:13px;color:#55705a;font-weight:700">(2026-12-03 · Christmas Evaluation)</span></div></div>
   <div class="row"><div class="lab">Update app</div><div><button class="btn" id="setReload"><span data-i="reload" style="display:inline-flex;width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:6px"></span> Reload newest version</button><div class="hint" style="grid-column:auto;margin-top:6px">Fetches the newest version. Your records are kept.</div></div></div>
   <div class="row"><div class="lab">Records</div><button class="btn warn" id="setReset">Reset my records</button></div>
   <div class="row"><label for="speechVoice">English voice</label><div><select id="speechVoice" style="max-width:100%;font:inherit;padding:12px;border:2px solid var(--brand);border-radius:12px"></select> <button class="btn" id="tryVoice"><span data-i="audio"></span>Try voice</button><p id="voiceNote" class="hint" style="grid-column:auto;margin-top:8px"></p></div></div>
@@ -652,16 +660,16 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
 <div class="modal" id="modal"><div class="card" id="modalCard"></div></div>
 <div class="modal" id="statsModal"><div class="stats-card" id="statsCard"></div></div>
 
-<script src="course-sheets.js?v=3.5.16"></script>
-<script src="classic-sheets.js?v=3.5.16"></script>
-<script src="curriculum.js?v=3.5.16"></script>
-<script src="clic-journey.js?v=3.5.16"></script>
-<script src="december-evaluation.js?v=3.5.16"></script>
-<script src="christmas-voice.js?v=3.5.16"></script>
-<script src="profiles.js?v=3.5.16"></script>
-<script src="round-options.js?v=3.5.16"></script>
-<script src="progress.js?v=3.5.16"></script>
-<script src="signed-ink.js?v=3.5.16"></script>
+<script src="course-sheets.js?v=3.5.19"></script>
+<script src="classic-sheets.js?v=3.5.19"></script>
+<script src="curriculum.js?v=3.5.19"></script>
+<script src="clic-journey.js?v=3.5.19"></script>
+<script src="december-evaluation.js?v=3.5.19"></script>
+<script src="christmas-voice.js?v=3.5.19"></script>
+<script src="profiles.js?v=3.5.19"></script>
+<script src="round-options.js?v=3.5.19"></script>
+<script src="progress.js?v=3.5.19"></script>
+<script src="signed-ink.js?v=3.5.19"></script>
 <script>
 /* ===== Reconocedor de dígitos escritos a mano (CNN pequeña entrenada con MNIST + aumentos) ===== */
 const BMRecog = (() => {
@@ -1127,7 +1135,7 @@ function gBT(level,week='rand'){
   const facts=pack.sheets[week==='rand'?mRnd(pack.sheets.length):(Number(week)-1)%pack.sheets.length];
   return facts.map(mFq);
 }
-const settings=Object.assign({week:1,mode:'practice',auto:true,time:'course',level:'y1',input:'pencil'},store.get('bm.settings',{}));
+const settings=Object.assign({week:1,mode:'practice',auto:true,time:'course',level:'y1',input:'pencil',christmasSound:true},store.get('bm.settings',{}));
 if(settings.input!=='keypad')settings.input='pencil';
 if(settings.level==='y56')settings.level='y6';
 if(!settings.timingVersion){settings.time='course';settings.timingVersion=3;}
@@ -1139,7 +1147,7 @@ if(!settings.timerDefaultsVersion){settings.time=settings.time===0?0:'course';se
 const save=()=>store.set('bm.settings',settings);
 function loadProfile(){
  for(const key of Object.keys(settings))delete settings[key];
- Object.assign(settings,{week:1,mode:'practice',auto:true,time:'course',level:'y1',input:'pencil',clicSets:{},classicLevels:{},timingVersion:3,timerDefaultsVersion:1},store.get('bm.settings',{}));
+ Object.assign(settings,{week:1,mode:'practice',auto:true,time:'course',level:'y1',input:'pencil',christmasSound:true,clicSets:{},classicLevels:{},timingVersion:3,timerDefaultsVersion:1},store.get('bm.settings',{}));
  if(!BMContent.courses[settings.level])settings.level='y1';if(!settings.clicSets)settings.clicSets={};if(!settings.classicLevels)settings.classicLevels={};
  X.tab=settings.level;save();refreshHome();refreshSpeechVoice();
 }
@@ -1181,6 +1189,7 @@ class Box{
     c.addEventListener('pointermove',e=>this.move(e));
     c.addEventListener('pointerup',e=>this.up(e));
     c.addEventListener('pointercancel',e=>this.up(e));
+    c.addEventListener('lostpointercapture',e=>this.up(e));
   }
   pt(e){const r=this.canvas.getBoundingClientRect();const p=e.pressure>0?e.pressure:.5;return [e.clientX-r.left,e.clientY-r.top,e.pointerType==='pen'?2.8+4.6*p:5.2]}
   down(e){
@@ -1251,11 +1260,12 @@ class Box{
   dot(p){this.setup();const x=this.ctx;x.beginPath();x.arc(p[0],p[1],p[2]/2,0,7);x.fill()}
   seg(a,b){this.setup();const x=this.ctx;x.lineWidth=b[2];x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
   resize(){
-    const r=this.host.getBoundingClientRect();if(!r.width||!r.height)return;
-    if(Math.abs(r.width-this.w)<.5&&Math.abs(r.height-this.h)<.5)return;
+    const r=this.canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,3);
+    if(!r.width||!r.height)return;
+    if(Math.abs(r.width-this.w)<.5&&Math.abs(r.height-this.h)<.5&&this.dpr===d)return;
     // reescala la tinta si el tamaño cambia
     if(this.w&&this.h){const sx=r.width/this.w,sy=r.height/this.h;this.strokes.forEach(s=>s.forEach(p=>{p[0]*=sx;p[1]*=sy}))}
-    this.w=r.width;this.h=r.height;const d=Math.min(window.devicePixelRatio||1,3);
+    this.w=r.width;this.h=r.height;this.dpr=d;
     this.canvas.width=Math.round(r.width*d);this.canvas.height=Math.round(r.height*d);
     this.ctx.setTransform(d,0,0,d,0,0);this.redraw();this.paintTyped();
   }
@@ -1270,7 +1280,7 @@ class Box{
   }
   clear(){
     if(this.locked||!beginSumsEdit(this))return;
-    clearTimeout(this.timer);this.strokes=[];this.cur=null;this.typed='';this.redraw();this.paintTyped();this.setState('empty');this.host.classList.remove('has');this._rc=null;this.completedAt=null;
+    clearTimeout(this.timer);this.strokes=[];this.cur=null;this.pid=null;this.typed='';this.redraw();this.paintTyped();this.setState('empty');this.host.classList.remove('has');this._rc=null;this.completedAt=null;
     if(S.running){
       const now=performance.now();
       const dt=(now-S.lastT)/1000;
@@ -1845,11 +1855,11 @@ function startSums(roundSeconds){
     if(s){
       let qt,an,lb;
       if(typeof s==='string'){const [a,b]=s.split('+').map(Number);qt=`${a} + ${b} =`;an=a+b;lb=`${a} + ${b}`;}else{qt=s.q;an=s.a;lb=s.q;}
-      c.append(el('span','eq',qt));
-      const h=el('div');c.append(h);
+      const prompt=el('div','beat-prompt'),h=el('div');
+      c.append(prompt,h);
       const box=new Box(h,an);box.label=lb;box.eq=qt;box.elapsed=0;box.touched=false;box.completedAt=null;S.boxes.push(box);S.cells.push(c);
-      h.classList.toggle('exam-clear',settings.mode==='exam');
       box.clrB.setAttribute('aria-label','Clear answer '+lb);
+      prompt.append(el('span','eq',qt),box.clrB);
       box.onchange=()=>{scheduleSumsFinish();updateSheetPager();};
       box.cell=c;
     }
@@ -2083,9 +2093,50 @@ $('#statsModal').addEventListener('click',e=>{if(e.target===$('#statsModal'))$('
 
 /* ================= BIG MATHS ================= */
 const C={qs:[],i:0,speakN:0,done:false};
-const christmasBells=$('#christmasBells');
-$('#clic').addEventListener('pointerdown',()=>christmasBells.pause(),{capture:true});
-$('#clic').addEventListener('click',()=>christmasBells.pause(),{capture:true});
+const christmasAudio=$('#christmasAudio');
+const christmasSoundToggle=$('#christmasSoundToggle');
+function stopChristmasIntro(){
+  if(!christmasAudio.onended)return;
+  christmasAudio.onended=null;
+  christmasAudio.pause();
+}
+function speakQuestion(d,label){
+  const text=d.say||BMContent.speech(d.q||label);
+  cancelSpeech();
+  if(d.evaluation&&window.BMChristmasVoice?.play(text,()=>speakText(text),christmasAudio))return;
+  speakText(text);
+}
+function startChristmasIntro(){
+  const first=C.qs[0];
+  const afterIntro=()=>{
+    if(christmasAudio.onended!==afterIntro)return;
+    christmasAudio.onended=null;
+    if(session.active&&C.qs[C.i]===first&&settings.christmasSound)speakQuestion(first.d,first.label);
+  };
+  christmasAudio.onended=afterIntro;
+  christmasAudio.src=christmasAudio.dataset.intro;
+  christmasAudio.play().catch(afterIntro);
+}
+function syncChristmasSound(){
+  const on=settings.christmasSound;
+  $('#christmasAudioSwitch').checked=on;
+  christmasSoundToggle.textContent=on?'Sound on':'Sound off';
+  christmasSoundToggle.setAttribute('aria-pressed',String(on));
+}
+function setChristmasSound(on){
+  settings.christmasSound=on;
+  save();
+  syncChristmasSound();
+}
+$('#christmasAudioSwitch').onchange=e=>setChristmasSound(e.currentTarget.checked);
+christmasSoundToggle.onclick=()=>{
+  setChristmasSound(!settings.christmasSound);
+  stopChristmasIntro();
+  if(settings.christmasSound){
+    const x=C.qs[C.i];
+    speakQuestion(x.d,x.label);
+  }else cancelSpeech();
+};
 function buildClicData(){
  if(clicLevel()!=='school')return BMContent.buildSet(clicLevel(),worksheetWeek());
  if(classicLevel()!==1)return BMClassic.generate(classicLevel(),worksheetWeek());
@@ -2324,6 +2375,12 @@ function buildQ(d,idx){
         ct.append(strip);
         break;
       }
+      if(!d.column&&!d.line&&!d.parts&&/^−?\d+(?:\.\d+)?\s*[+−×÷]\s*−?\d+(?:\.\d+)?\s*=$/.test(d.q)){
+        const operation=el('div','inline-equation');
+        operation.append(el('span','big',d.q),ans('oval',d.a,boxes,label));
+        ct.append(operation);
+        break;
+      }
       const vertical=d.level&&d.column?buildClicCalculation(d.q):null;
       ct.append(vertical||el('p','story',d.q));
       if(d.dots)ct.append(el('div','object-dots',Array.from({length:d.dots},()=>'<span aria-hidden="true">★</span>').join('')));
@@ -2335,7 +2392,7 @@ function buildQ(d,idx){
         for(const [index,object] of d.positionScene.entries()){
           const figure=el('figure','eval-object-card');
           const picture=d.sceneKind==='hands'
-            ?evaluationArt('hand','eval-hand'+(index===0?' mirrored':''),object)
+            ?evaluationArt('hand','eval-hand'+(index===1?' mirrored':''),object)
             :evaluationArt(object,d.heights?'eval-height':'eval-object',object);
           if(d.heights)picture.style.setProperty('--relative-height',String(d.heights[index]/100));
           figure.append(picture);
@@ -2366,7 +2423,10 @@ function buildQ(d,idx){
         const valid=()=>d.coinTarget?BMDecember.sumCoins([...chosen])===d.coinTarget
           :d.single?chosen.has(d.a):BMClassic.validChoice(d,chosen);
         const feedback=el('p','eval-feedback');feedback.setAttribute('role','status');
-        if(d.evaluation)options.classList.add('eval-options','eval-options-'+(d.optionStyle||'text'));
+        if(d.evaluation){
+          options.classList.add('eval-options','eval-options-'+(d.optionStyle||'text'));
+          if(d.skill==='greater')options.classList.add('eval-options-numbers');
+        }
         function submit(){
           submitted=true;
           box.typed=[...chosen].map(value=>d.coinTarget?BMDecember.coinLabel(Number(value.split(':')[0])):value).join(d.coinTarget?' + ':', ');
@@ -2429,12 +2489,8 @@ function buildQ(d,idx){
   if(d.t!=='star'){
     const listen=el('button','spk',UI.i('audio'));listen.setAttribute('aria-label','Listen');
     listen.onclick=()=>{
-      const text=d.say||BMContent.speech(d.q||label);
-      if(d.evaluation){
-        cancelSpeech();
-        if(window.BMChristmasVoice?.play(text,()=>speakText(text)))return;
-      }
-      speakText(text);
+      if(d.evaluation)stopChristmasIntro();
+      speakQuestion(d,label);
     };
     q.append(listen);q.speakBtn=listen;
   }
@@ -2454,11 +2510,10 @@ function startClic(spec){
   chips($('#clicChips'),true);$('#clicChips').append(el('span','chip',C.journey?journeyCourse():C.spec?.id===BMDecember.id?'Year 1':lvName()));if(!C.spec)$('#clicChips').append(el('span','chip',clicLabel()));if(C.spec)$('#clicChips').append(el('span','chip',C.spec.title));
   const dots=$('#dots');dots.innerHTML='';
   C.qs.forEach((x,i)=>{const b=el('button',null,String(i+1));b.addEventListener('click',()=>goQ(i,true));dots.append(b)});
-  session.active=true;show('clic');goQ(0,true);
-  if(C.spec?.id===BMDecember.id){
-    christmasBells.currentTime=0;
-    christmasBells.play()?.catch(()=>{});
-  }
+  const christmas=C.spec?.id===BMDecember.id;
+  christmasSoundToggle.hidden=!christmas;
+  session.active=true;show('clic');goQ(0,!christmas);
+  if(christmas&&settings.christmasSound)startChristmasIntro();
 }
 function goQ(i,userGesture){
   C.i=i;
@@ -2472,7 +2527,11 @@ function goQ(i,userGesture){
   $('#revealQ').style.display=(!settings.auto&&settings.mode==='practice')?'':'none';
   $('#revealQ').textContent='👁 Show answer';
   updateDots();
-  if(x.d.t==='star'&&userGesture&&!C.spec){speak(x.d.n);if(x.q.speakBtn){x.q.speakBtn.classList.add('talk');setTimeout(()=>x.q.speakBtn.classList.remove('talk'),1400)}}
+  if(x.d.evaluation){
+    stopChristmasIntro();
+    if(userGesture&&settings.christmasSound)speakQuestion(x.d,x.label);
+    else cancelSpeech();
+  }else if(x.d.t==='star'&&userGesture&&!C.spec){speak(x.d.n);if(x.q.speakBtn){x.q.speakBtn.classList.add('talk');setTimeout(()=>x.q.speakBtn.classList.remove('talk'),1400)}}
   else cancelSpeech();
 }
 function updateDots(){
@@ -2493,11 +2552,11 @@ function updateDots(){
 $('#prevQ').addEventListener('click',()=>goQ(Math.max(0,C.i-1),true));
 $('#nextQ').addEventListener('click',()=>{if(C.i<C.qs.length-1)goQ(C.i+1,true);else finishClic()});
 $('#revealQ').addEventListener('click',()=>{const x=C.qs[C.i];const on=!x.boxes[0].host.classList.contains('show-rv');x.boxes.forEach(b=>b.reveal(on));$('#revealQ').textContent=on?'🙈 Hide':'👁 Show answer'});
-$('#clicBack').addEventListener('click',()=>{if(session.active&&!C.done)pauseRound('clic',C.spec?.title||(C.journey?'CLIC':'Big Maths'));session.active=false;cancelSpeech();if(C.spec&&C.spec.id!==BMDecember.id){renderExtra();show('extra')}else if(C.journey){renderClicPath();show('clicPath')}else{worksheetMode='classic';refreshHome();show('home')}});
+$('#clicBack').addEventListener('click',()=>{if(session.active&&!C.done)pauseRound('clic',C.spec?.title||(C.journey?'CLIC':'Big Maths'));session.active=false;stopChristmasIntro();cancelSpeech();if(C.spec&&C.spec.id!==BMDecember.id){renderExtra();show('extra')}else if(C.journey){renderClicPath();show('clicPath')}else{worksheetMode='classic';refreshHome();show('home')}});
 function finishClic(){
   if(C.done)return;
   C.done=true;
-  session.active=false;cancelSpeech();
+  session.active=false;stopChristmasIntro();cancelSpeech();
   C.qs.forEach(x=>{x.boxes.forEach(b=>{b.lock();b.reveal(false)});
     const g=x.boxes.map(b=>b.grade());x.verdict=g.some(v=>v===null)?null:g.every(v=>v===true);});
   let rec=false,score10=0;
@@ -2687,7 +2746,7 @@ $('#renameProfile').onclick=()=>{try{profiles.rename($('#profileName').value);re
 let roundKind='sums',roundMode='practice',roundSpec=null;
 function setRoundMode(mode){roundMode=mode;$('#roundPractice').setAttribute('aria-pressed',String(mode==='practice'));$('#roundExam').setAttribute('aria-pressed',String(mode==='exam'));}
 function renderRoundTime(){const step=Number($('#timeWheel').value),base=BM_SHEETS[settings.level].seconds,seconds=BMRoundOptions.dialSeconds(step,base);$('#roundTime').textContent=seconds?seconds+' seconds':'No timer';$('#roundTimeDetail').textContent=seconds?(1+step/10).toFixed(1)+'× course default · '+base+' seconds':'Take your time';$('#timeWheel').setAttribute('aria-valuetext',seconds?seconds+' seconds':'No timer');$('#timeDial').style.setProperty('--wheel-angle',(-135+step/11*270)+'deg');}
-function prepareRound(kind,spec=null){roundSpec=spec;$('#roundArt').src=spec?.id===BMDecember.id?christmasIcon:'assets/icons/clock.webp';$('#roundExam').disabled=false;cancelSpeech();roundKind=kind;setRoundMode(settings.mode);$('#roundTitle').textContent=spec?spec.title:kind==='sums'?'Beat That':worksheetMode==='journey'?'CLIC':'Big Maths';$('#roundSubtitle').textContent=spec?'Year 1 · '+BMDecember.questionCount+' questions':(kind==='clic'&&worksheetMode==='journey'?journeyCourse():lvName())+' · '+(kind==='sums'?BM_SHEETS[settings.level].count+' questions':clicLabel());$('#roundTimer').hidden=kind!=='sums';$('#clicTimingNote').hidden=kind==='sums';$('#timeWheel').value=BMRoundOptions.defaultStep(settings.time);renderRoundTime();$('#roundRecognitionNote').textContent=settings.auto?'':'Automatic checking is off. A grown-up will mark answers at the end.';$('#roundSetup').showModal();}
+function prepareRound(kind,spec=null){roundSpec=spec;$('#roundArt').src=spec?.id===BMDecember.id?christmasIcon:'assets/icons/clock.webp';$('#christmasAudioRow').hidden=spec?.id!==BMDecember.id;syncChristmasSound();$('#roundExam').disabled=false;cancelSpeech();roundKind=kind;setRoundMode(settings.mode);$('#roundTitle').textContent=spec?spec.title:kind==='sums'?'Beat That':worksheetMode==='journey'?'CLIC':'Big Maths';$('#roundSubtitle').textContent=spec?'Year 1 · '+BMDecember.questionCount+' questions':(kind==='clic'&&worksheetMode==='journey'?journeyCourse():lvName())+' · '+(kind==='sums'?BM_SHEETS[settings.level].count+' questions':clicLabel());$('#roundTimer').hidden=kind!=='sums';$('#clicTimingNote').hidden=kind==='sums';$('#timeWheel').value=BMRoundOptions.defaultStep(settings.time);renderRoundTime();$('#roundRecognitionNote').textContent=settings.auto?'':'Automatic checking is off. A grown-up will mark answers at the end.';$('#roundSetup').showModal();}
 $('#roundPractice').onclick=()=>setRoundMode('practice');$('#roundExam').onclick=()=>setRoundMode('exam');
 $('#timeWheel').oninput=renderRoundTime;
 $('#timeDial').onpointerdown=event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);turnTimeWheel(event);};
@@ -2697,7 +2756,7 @@ $('#roundCancel').onclick=()=>$('#roundSetup').close();
 $('#roundPlay').onclick=()=>{settings.mode=roundMode;save();const seconds=BMRoundOptions.dialSeconds(Number($('#timeWheel').value),BM_SHEETS[settings.level].seconds);$('#roundSetup').close();if(roundKind==='sums')startSums(seconds);else startClic(roundSpec);};
 
 /* ---------- ajustes y recarga ---------- */
-const APP_VERSION = 'v3.5.16';
+const APP_VERSION = 'v3.5.19';
 try{
   const prevV = localStorage.getItem('bm.app_ver');
   if(prevV !== APP_VERSION){
@@ -2794,6 +2853,6 @@ if(incomingProgress)$('#moveProgress').showModal();else if(!store.get('bm.onboar
 
 window.__bm={wk,genClic,gBT,startExtra:o=>startClic(o),MATH_NODES,toD,settings,S,C,Box,startSums,startClic,finishSums,finishClic,goQ};
 </script>
-<script src="maths-games.js?v=3.5.16"></script>
+<script src="maths-games.js?v=3.5.19"></script>
 </body>
 </html>

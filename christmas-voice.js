@@ -154,6 +154,7 @@
   "twenty minus nine": "06-72",
   "which hand is on the left?": "07-01",
   "which hand is on the right?": "07-02",
+  "how long is this pencil in centimetres?": "11-01",
   "which animal is just to the left of the cat?": "08-01",
   "which animal is just to the right of the cat?": "08-02",
   "which animal is just to the left of the dog?": "08-03",
@@ -232,11 +233,11 @@
     audio?.pause();
   }
 
-  function play(text, fallback) {
+  function play(text, fallback, player) {
     const key = text.trim().toLowerCase().replace(/\b\d+\b/g, value => numbers[Number(value)] ?? value);
     const clip = clips[key];
     if (!clip || typeof Audio !== 'function') return false;
-    audio ??= new Audio();
+    audio = player ?? audio ?? new Audio();
     audio.src = 'assets/evaluation/voice/' + clip + '.mp3';
     const current = ++playback;
     audio.play().catch(() => {

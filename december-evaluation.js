@@ -46,7 +46,7 @@ const BMDecember = (() => {
       return choice('ordinal',prompt,reverse?places[position]:colour,reverse?places:shuffle(colours),
         {racers, lanes:shuffle(racers), raceKind, optionStyle:reverse?null:'racer'});
     };
-    const hands = shuffle(['Hand A','Hand B']), handSide = between(0,1);
+    const hands = ['Hand A','Hand B'], handSide = between(0,1);
     const [findGroup,describeGroup] = shuffle(lineups);
     const findRow = shuffle(findGroup.items).slice(0,3), findSide = between(0,1);
     const relationRow = shuffle(describeGroup.items).slice(0,3);
