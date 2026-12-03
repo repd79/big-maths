@@ -71,3 +71,25 @@ test('position, direction and height answers match the illustrated arrangement',
  assert.deepEqual([...objects].sort(),['cat','dog','kite','rabbit','robot','rocket','teddy bear']);
  assert.equal(shops.size,6);
 });
+
+test('Christmas Evaluation has a playing audio clip for every spoken prompt',()=>{
+ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+ const root=path.join(__dirname,'..'),content=require('../curriculum.js');
+ class Audio{
+  play(){return Promise.resolve()}
+  pause(){}
+ }
+ const window={};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'christmas-voice.js'),'utf8'),{window,Audio});
+ const player=new Audio(),prompts=new Set();
+ let seed=90317;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<8000;i++){
+  for(const q of evaluation.build(random))prompts.add(q.say||content.speech(q.q));
+ }
+ assert.equal(prompts.size,256);
+ for(const prompt of prompts){
+  assert.ok(window.BMChristmasVoice.play(prompt,()=>assert.fail(prompt),player),prompt);
+  assert.ok(fs.statSync(path.join(root,player.src)).size>1000,prompt);
+ }
+});
