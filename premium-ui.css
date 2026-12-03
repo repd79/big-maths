@@ -323,8 +323,18 @@ button,input,select{letter-spacing:0}button:focus-visible,summary:focus-visible,
 .clic-order-feedback:empty{display:none}
 
 /* Year 1 December Evaluation */
-a.december-entry{text-decoration:none;color:inherit;background:#f5eef9;border-color:#ccbbdb}
-.december-entry:focus-visible{outline:3px solid #755597;outline-offset:3px}
+.christmas-home{
+  width:100%;display:grid;grid-template-columns:clamp(54px,9vw,86px) minmax(0,1fr) auto;align-items:center;
+  gap:clamp(10px,2.4vw,25px);padding:clamp(10px,2.1vw,20px);color:#284c39;text-decoration:none;
+  background:linear-gradient(125deg,#f3f5e9 4%,#e0ebdc 100%);border:1px solid #bdd2b7;border-radius:24px;
+  box-shadow:0 4px 0 #c6d9c0,inset 0 2px 0 #fffe;
+}
+.christmas-home:focus-visible{outline:3px solid #755597;outline-offset:3px}
+.christmas-home>img{width:100%;height:clamp(52px,10vw,83px);object-fit:contain}
+.christmas-home h2{margin:0;font-size:clamp(19px,4vw,31px);line-height:1.13}
+.christmas-home p{margin:4px 0 0;font-size:clamp(12px,2.45vw,16px);line-height:1.2}
+.christmas-home .play-cue{justify-self:end}
+@media(max-width:390px){.christmas-home .play-cue{padding-inline:11px}.christmas-home .play-cue [data-i]{display:none}}
 .eval-race{width:min(100%,520px);display:grid;gap:3px}
 .eval-finish{justify-self:end;padding:2px 6px;color:#405944;font-weight:850;font-size:14px}
 .eval-road{position:relative;display:grid;overflow:hidden;border:2px solid #7d8587;border-radius:14px;background:#dce4e5}
