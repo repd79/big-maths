@@ -53,8 +53,8 @@ test('position, direction and height answers match the illustrated arrangement',
   const races=questions.filter(q=>q.skill==='ordinal');
   assert.deepEqual(races.map(q=>q.raceKind),['car','runner','runner','runner']);
   const [hand,neighbor,relative]=questions.filter(q=>q.skill==='left-right');
-  assert.equal(hand.a,hand.q.includes('left')?'Left hand':'Right hand');
-  assert.equal(neighbor.a,neighbor.choices[neighbor.q.includes('left')?0:2]);
+  assert.equal(hand.a,hand.positionScene[hand.q.includes('left')?0:1]);
+  assert.equal(neighbor.a,neighbor.positionScene[neighbor.q.includes('left')?0:2]);
   const [,subject,reference]=relative.q.match(/^Is the (.+?) to the left or to the right of the (.+)\?$/);
   const positions=relative.positionScene.map(item=>item.toLowerCase());
   assert.ok(subject!==reference&&positions.includes(subject)&&positions.includes(reference));
@@ -62,7 +62,7 @@ test('position, direction and height answers match the illustrated arrangement',
   [...neighbor.choices,...positions].forEach(item=>objects.add(item.toLowerCase()));
   shops.add(questions.find(q=>q.skill==='pay').purchase);
   const heights=questions.find(q=>q.skill==='height');
-  const answer=heights.heights[heights.choices.indexOf(heights.a)];
+  const answer=heights.heights[heights.positionScene.indexOf(heights.a)];
   assert.equal(answer,heights.q.includes('shorter')?Math.min(...heights.heights):Math.max(...heights.heights));
   heightPairs.add([...heights.choices].sort().join(','));
  }

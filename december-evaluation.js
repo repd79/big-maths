@@ -46,7 +46,7 @@ const BMDecember = (() => {
       return choice('ordinal',prompt,reverse?places[position]:colour,reverse?places:shuffle(colours),
         {racers, lanes:shuffle(racers), raceKind, optionStyle:reverse?null:'racer'});
     };
-    const hands = ['Left hand','Right hand'], handSide = between(0,1);
+    const hands = shuffle(['Hand A','Hand B']), handSide = between(0,1);
     const [findGroup,describeGroup] = shuffle(lineups);
     const findRow = shuffle(findGroup.items).slice(0,3), findSide = between(0,1);
     const relationRow = shuffle(describeGroup.items).slice(0,3);
@@ -92,13 +92,13 @@ const BMDecember = (() => {
       race(0,'car'),
       q('bond-seven',pair+' + ? = 7',7-pair,{equationParts:[String(pair),'+',null,'=','7'],say:pair+' plus what equals seven?'}),
       q('subtraction',top+' − '+take+' =',top-take,{say:top+' minus '+take}),
-      choice('left-right','Which hand is on the '+(handSide===0?'left':'right')+'?',hands[handSide],hands,{optionStyle:'hand'}),
+      choice('left-right','Which hand is on the '+(handSide===0?'left':'right')+'?',hands[handSide],['Hand A','Hand B'],{positionScene:hands,sceneKind:'hands'}),
       choice('left-right','Which '+findGroup.type+' is just to the '+(findSide===0?'left':'right')+' of the '+findRow[1].toLowerCase()+'?',
-        findRow[findSide*2],findRow,{optionStyle:'object'}),
+        findRow[findSide*2],shuffle(findRow),{positionScene:findRow}),
       choice('left-right','Is the '+subject.toLowerCase()+' to the left or to the right of the '+reference.toLowerCase()+'?',
         subjectSide,['Left','Right'],{positionScene:relationRow}),
       choice('height','Which is '+(shorter?'shorter':'taller')+'?',shorter?heightPair.shorter:heightPair.taller,
-        objects,{heights:objects.map(name=>name===heightPair.taller?100:heightPair.taller==='Horse'?76:51),optionStyle:'height'}),
+        shuffle(objects),{positionScene:objects,heights:objects.map(name=>name===heightPair.taller?100:heightPair.taller==='Horse'?76:51),sceneKind:'height'}),
       q('measurement','How long is this pencil in centimetres?',size,{ruler:size}),
       q('ordering','Order these numbers: '+order.join(', '),sorted.join(' → '),{
         instruction:'Tap the numbers from smallest to largest.',
