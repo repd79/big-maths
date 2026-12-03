@@ -1,0 +1,297 @@
+CHRISTMAS EVALUATION · YEAR 1
+256 spoken lines in British English across 17 question types.
+One line per take. The identifier before the tab is the file name. Read only the text after the tab.
+Use a warm, clear voice and an unhurried pace. Leave about one second between sentences.
+
+On-screen shop labels for exact payment (the narration is the same for all six):
+Sticker 7c · Apple 12c · Pencil 25c · Notebook €1.05 · Cupcake 17c · Paintbrush 32c
+
+01 · Addition (35)
+01-01	Eleven plus two
+01-02	Eleven plus three
+01-03	Eleven plus four
+01-04	Eleven plus five
+01-05	Eleven plus six
+01-06	Eleven plus seven
+01-07	Eleven plus eight
+01-08	Eleven plus nine
+01-09	Twelve plus two
+01-10	Twelve plus three
+01-11	Twelve plus four
+01-12	Twelve plus five
+01-13	Twelve plus six
+01-14	Twelve plus seven
+01-15	Twelve plus eight
+01-16	Thirteen plus two
+01-17	Thirteen plus three
+01-18	Thirteen plus four
+01-19	Thirteen plus five
+01-20	Thirteen plus six
+01-21	Thirteen plus seven
+01-22	Fourteen plus two
+01-23	Fourteen plus three
+01-24	Fourteen plus four
+01-25	Fourteen plus five
+01-26	Fourteen plus six
+01-27	Fifteen plus two
+01-28	Fifteen plus three
+01-29	Fifteen plus four
+01-30	Fifteen plus five
+01-31	Sixteen plus two
+01-32	Sixteen plus three
+01-33	Sixteen plus four
+01-34	Seventeen plus two
+01-35	Seventeen plus three
+
+02 · Between (48)
+02-01	Write a number between three and five.
+02-02	Write a number between three and six.
+02-03	Write a number between three and seven.
+02-04	Write a number between three and eight.
+02-05	Write a number between four and six.
+02-06	Write a number between four and seven.
+02-07	Write a number between four and eight.
+02-08	Write a number between four and nine.
+02-09	Write a number between five and seven.
+02-10	Write a number between five and eight.
+02-11	Write a number between five and nine.
+02-12	Write a number between five and ten.
+02-13	Write a number between six and eight.
+02-14	Write a number between six and nine.
+02-15	Write a number between six and ten.
+02-16	Write a number between six and eleven.
+02-17	Write a number between seven and nine.
+02-18	Write a number between seven and ten.
+02-19	Write a number between seven and eleven.
+02-20	Write a number between seven and twelve.
+02-21	Write a number between eight and ten.
+02-22	Write a number between eight and eleven.
+02-23	Write a number between eight and twelve.
+02-24	Write a number between eight and thirteen.
+02-25	Write a number between nine and eleven.
+02-26	Write a number between nine and twelve.
+02-27	Write a number between nine and thirteen.
+02-28	Write a number between nine and fourteen.
+02-29	Write a number between ten and twelve.
+02-30	Write a number between ten and thirteen.
+02-31	Write a number between ten and fourteen.
+02-32	Write a number between ten and fifteen.
+02-33	Write a number between eleven and thirteen.
+02-34	Write a number between eleven and fourteen.
+02-35	Write a number between eleven and fifteen.
+02-36	Write a number between eleven and sixteen.
+02-37	Write a number between twelve and fourteen.
+02-38	Write a number between twelve and fifteen.
+02-39	Write a number between twelve and sixteen.
+02-40	Write a number between twelve and seventeen.
+02-41	Write a number between thirteen and fifteen.
+02-42	Write a number between thirteen and sixteen.
+02-43	Write a number between thirteen and seventeen.
+02-44	Write a number between thirteen and eighteen.
+02-45	Write a number between fourteen and sixteen.
+02-46	Write a number between fourteen and seventeen.
+02-47	Write a number between fourteen and eighteen.
+02-48	Write a number between fourteen and nineteen.
+
+03 · Bigger number (1)
+03-01	Which number is bigger?
+
+04 · First (1)
+04-01	Which car is first?
+
+05 · Make seven (6)
+05-01	One plus what equals seven?
+05-02	Two plus what equals seven?
+05-03	Three plus what equals seven?
+05-04	Four plus what equals seven?
+05-05	Five plus what equals seven?
+05-06	Six plus what equals seven?
+
+06 · Subtraction (72)
+06-01	Twelve minus two
+06-02	Twelve minus three
+06-03	Twelve minus four
+06-04	Twelve minus five
+06-05	Twelve minus six
+06-06	Twelve minus seven
+06-07	Twelve minus eight
+06-08	Twelve minus nine
+06-09	Thirteen minus two
+06-10	Thirteen minus three
+06-11	Thirteen minus four
+06-12	Thirteen minus five
+06-13	Thirteen minus six
+06-14	Thirteen minus seven
+06-15	Thirteen minus eight
+06-16	Thirteen minus nine
+06-17	Fourteen minus two
+06-18	Fourteen minus three
+06-19	Fourteen minus four
+06-20	Fourteen minus five
+06-21	Fourteen minus six
+06-22	Fourteen minus seven
+06-23	Fourteen minus eight
+06-24	Fourteen minus nine
+06-25	Fifteen minus two
+06-26	Fifteen minus three
+06-27	Fifteen minus four
+06-28	Fifteen minus five
+06-29	Fifteen minus six
+06-30	Fifteen minus seven
+06-31	Fifteen minus eight
+06-32	Fifteen minus nine
+06-33	Sixteen minus two
+06-34	Sixteen minus three
+06-35	Sixteen minus four
+06-36	Sixteen minus five
+06-37	Sixteen minus six
+06-38	Sixteen minus seven
+06-39	Sixteen minus eight
+06-40	Sixteen minus nine
+06-41	Seventeen minus two
+06-42	Seventeen minus three
+06-43	Seventeen minus four
+06-44	Seventeen minus five
+06-45	Seventeen minus six
+06-46	Seventeen minus seven
+06-47	Seventeen minus eight
+06-48	Seventeen minus nine
+06-49	Eighteen minus two
+06-50	Eighteen minus three
+06-51	Eighteen minus four
+06-52	Eighteen minus five
+06-53	Eighteen minus six
+06-54	Eighteen minus seven
+06-55	Eighteen minus eight
+06-56	Eighteen minus nine
+06-57	Nineteen minus two
+06-58	Nineteen minus three
+06-59	Nineteen minus four
+06-60	Nineteen minus five
+06-61	Nineteen minus six
+06-62	Nineteen minus seven
+06-63	Nineteen minus eight
+06-64	Nineteen minus nine
+06-65	Twenty minus two
+06-66	Twenty minus three
+06-67	Twenty minus four
+06-68	Twenty minus five
+06-69	Twenty minus six
+06-70	Twenty minus seven
+06-71	Twenty minus eight
+06-72	Twenty minus nine
+
+07 · Left and right (2)
+07-01	Which hand is on the left?
+07-02	Which hand is on the right?
+
+08 · Choose a neighbour (14)
+08-01	Which animal is just to the left of the cat?
+08-02	Which animal is just to the right of the cat?
+08-03	Which animal is just to the left of the dog?
+08-04	Which animal is just to the right of the dog?
+08-05	Which animal is just to the left of the rabbit?
+08-06	Which animal is just to the right of the rabbit?
+08-07	Which toy is just to the left of the robot?
+08-08	Which toy is just to the right of the robot?
+08-09	Which toy is just to the left of the rocket?
+08-10	Which toy is just to the right of the rocket?
+08-11	Which toy is just to the left of the teddy bear?
+08-12	Which toy is just to the right of the teddy bear?
+08-13	Which toy is just to the left of the kite?
+08-14	Which toy is just to the right of the kite?
+
+09 · Describe a position (18)
+09-01	Is the cat to the left or to the right of the dog?
+09-02	Is the cat to the left or to the right of the rabbit?
+09-03	Is the dog to the left or to the right of the cat?
+09-04	Is the dog to the left or to the right of the rabbit?
+09-05	Is the rabbit to the left or to the right of the cat?
+09-06	Is the rabbit to the left or to the right of the dog?
+09-07	Is the robot to the left or to the right of the rocket?
+09-08	Is the robot to the left or to the right of the teddy bear?
+09-09	Is the robot to the left or to the right of the kite?
+09-10	Is the rocket to the left or to the right of the robot?
+09-11	Is the rocket to the left or to the right of the teddy bear?
+09-12	Is the rocket to the left or to the right of the kite?
+09-13	Is the teddy bear to the left or to the right of the robot?
+09-14	Is the teddy bear to the left or to the right of the rocket?
+09-15	Is the teddy bear to the left or to the right of the kite?
+09-16	Is the kite to the left or to the right of the robot?
+09-17	Is the kite to the left or to the right of the rocket?
+09-18	Is the kite to the left or to the right of the teddy bear?
+
+10 · Height (2)
+10-01	Which is taller?
+10-02	Which is shorter?
+
+11 · Measurement (1)
+11-01	How long is this pencil in centimetres?
+
+12 · Order (1)
+12-01	Tap the numbers from smallest to largest.
+
+13 · Third (1)
+13-01	Who is third?
+
+14 · Name the position (4)
+14-01	The runner in the red shirt is in which place?
+14-02	The runner in the blue shirt is in which place?
+14-03	The runner in the green shirt is in which place?
+14-04	The runner in the purple shirt is in which place?
+
+15 · Last (1)
+15-01	Who is last?
+
+16 · Exact payment (1)
+16-01	Tap the euro coins you need to pay exactly.
+
+17 · Change (48)
+17-01	The sticker costs eleven cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-02	The sticker costs twelve cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-03	The sticker costs thirteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-04	The sticker costs fourteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-05	The sticker costs fifteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-06	The sticker costs sixteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-07	The sticker costs seventeen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-08	The sticker costs eighteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-09	The apple costs eleven cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-10	The apple costs twelve cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-11	The apple costs thirteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-12	The apple costs fourteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-13	The apple costs fifteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-14	The apple costs sixteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-15	The apple costs seventeen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-16	The apple costs eighteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-17	The pencil costs eleven cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-18	The pencil costs twelve cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-19	The pencil costs thirteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-20	The pencil costs fourteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-21	The pencil costs fifteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-22	The pencil costs sixteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-23	The pencil costs seventeen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-24	The pencil costs eighteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-25	The notebook costs eleven cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-26	The notebook costs twelve cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-27	The notebook costs thirteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-28	The notebook costs fourteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-29	The notebook costs fifteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-30	The notebook costs sixteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-31	The notebook costs seventeen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-32	The notebook costs eighteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-33	The cupcake costs eleven cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-34	The cupcake costs twelve cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-35	The cupcake costs thirteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-36	The cupcake costs fourteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-37	The cupcake costs fifteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-38	The cupcake costs sixteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-39	The cupcake costs seventeen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-40	The cupcake costs eighteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-41	The paintbrush costs eleven cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-42	The paintbrush costs twelve cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-43	The paintbrush costs thirteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-44	The paintbrush costs fourteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-45	The paintbrush costs fifteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-46	The paintbrush costs sixteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-47	The paintbrush costs seventeen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.
+17-48	The paintbrush costs eighteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.

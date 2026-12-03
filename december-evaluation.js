@@ -1,5 +1,5 @@
 const BMDecember = (() => {
-  const title = 'December Evaluation';
+  const title = 'Christmas Evaluation';
   const id = 'december-evaluation';
   const questionCount = 17;
   const colours = ['Red', 'Blue', 'Green', 'Purple'];
