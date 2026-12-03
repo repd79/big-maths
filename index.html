@@ -457,9 +457,9 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
 .worksheet-source{font-size:14px;font-weight:600;color:#665285;text-underline-offset:3px}#setModal .setcard{border:1px solid #d3dfc8;border-radius:26px;box-shadow:0 14px 70px #193f2f30;padding:24px;background:#fafcf6}#setModal h2{font-family:var(--title);font-size:28px;color:#35553b}#setModal .row{padding-bottom:12px;border-bottom:1px solid #e3eadc}#setModal .row>.lab,#setModal .row>label{font-size:17px}.xbtn{border:1px solid #d9e4d0;border-radius:22px;box-shadow:0 4px 0 #dce5d4}.xbtn .xt{color:#35553b}.stats-card{border-width:1px!important;box-shadow:0 14px 70px #193f2f30}#firstRun .install-panel summary{font-weight:650;font-size:16px;cursor:pointer}.brandrow .brand-mascot{transform:scale(1.25)}
 #home #goGames,#home #goExtra{grid-column:auto}.worksheet-choice{display:block}.worksheet-heading{cursor:pointer;list-style:none}.worksheet-heading::-webkit-details-marker{display:none}.worksheet-heading>div{flex:1}.worksheet-change{font-size:13px;font-weight:700;color:#665285;background:#eee8f4;border-radius:9px;padding:7px 9px}.worksheet-options{display:grid;gap:12px;margin-top:14px}.worksheet-choice:not([open]) .worksheet-options{display:none}.worksheet-heading p{margin-bottom:0}.worksheet-choice[open]{box-shadow:0 4px 0 #dce5d4}
 </style>
-<link rel="stylesheet" href="maths-games.css?v=3.5.8">
+<link rel="stylesheet" href="maths-games.css?v=3.5.9">
 <link rel="preload" href="assets/fonts/nunito-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="premium-ui.css?v=3.5.8">
+<link rel="stylesheet" href="premium-ui.css?v=3.5.9">
 </head>
 <body>
 
@@ -468,7 +468,7 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
   <div class="frame"></div>
   <div class="wrap">
     <div class="home-heading"><div class="home-brand"><div class="brandrow"><div class="pipwrap" id="homePip"></div><div class="brand" id="homeBrand"></div></div>
-    <button class="home-ver-pill" id="verBadge" title="Reload latest version">v3.5.8</button></div>
+    <button class="home-ver-pill" id="verBadge" title="Reload latest version">v3.5.9</button></div>
     <div class="settings">
       <div class="profile-course-grid">
       <div class="row"><label class="lab" for="childProfile">Who’s playing?</label><div class="profile-controls"><select id="childProfile" aria-label="Player"></select><button class="btn" id="addProfile" aria-label="Add another child" title="Add another child">+</button></div></div>
@@ -619,7 +619,7 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
         <div class="sw"><span class="l" id="lOff">Leave as written</span><label class="switch green"><input type="checkbox" id="swAuto" aria-label="Handwriting recognition"><i></i></label><span class="l" id="lOn">Read my numbers</span></div>
         <div class="hint" id="hintAuto"></div></div>
       <div class="row"><div class="lab">Default timer</div><div class="seg" id="segTime"></div></div>
-  <div class="row"><div class="lab">Version</div><div style="font-weight:900;color:var(--brand-d);display:flex;align-items:center;gap:8px"><span>v3.5.8</span> <span style="font-size:13px;color:#55705a;font-weight:700">(2026-11-26 · Interactive CLIC)</span></div></div>
+  <div class="row"><div class="lab">Version</div><div style="font-weight:900;color:var(--brand-d);display:flex;align-items:center;gap:8px"><span>v3.5.9</span> <span style="font-size:13px;color:#55705a;font-weight:700">(2026-12-03 · December Evaluation)</span></div></div>
   <div class="row"><div class="lab">Update app</div><div><button class="btn" id="setReload"><span data-i="reload" style="display:inline-flex;width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:6px"></span> Reload newest version</button><div class="hint" style="grid-column:auto;margin-top:6px">Fetches the newest version. Your records are kept.</div></div></div>
   <div class="row"><div class="lab">Records</div><button class="btn warn" id="setReset">Reset my records</button></div>
   <div class="row"><label for="speechVoice">English voice</label><div><select id="speechVoice" style="max-width:100%;font:inherit;padding:12px;border:2px solid var(--brand);border-radius:12px"></select> <button class="btn" id="tryVoice"><span data-i="audio"></span>Try voice</button><p id="voiceNote" class="hint" style="grid-column:auto;margin-top:8px"></p></div></div>
@@ -630,14 +630,15 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
 <div class="modal" id="modal"><div class="card" id="modalCard"></div></div>
 <div class="modal" id="statsModal"><div class="stats-card" id="statsCard"></div></div>
 
-<script src="course-sheets.js?v=3.5.8"></script>
-<script src="classic-sheets.js?v=3.5.8"></script>
-<script src="curriculum.js?v=3.5.8"></script>
-<script src="clic-journey.js?v=3.5.8"></script>
-<script src="profiles.js?v=3.5.8"></script>
-<script src="round-options.js?v=3.5.8"></script>
-<script src="progress.js?v=3.5.8"></script>
-<script src="signed-ink.js?v=3.5.8"></script>
+<script src="course-sheets.js?v=3.5.9"></script>
+<script src="classic-sheets.js?v=3.5.9"></script>
+<script src="curriculum.js?v=3.5.9"></script>
+<script src="clic-journey.js?v=3.5.9"></script>
+<script src="december-evaluation.js?v=3.5.9"></script>
+<script src="profiles.js?v=3.5.9"></script>
+<script src="round-options.js?v=3.5.9"></script>
+<script src="progress.js?v=3.5.9"></script>
+<script src="signed-ink.js?v=3.5.9"></script>
 <script>
 /* ===== Reconocedor de dígitos escritos a mano (CNN pequeña entrenada con MNIST + aumentos) ===== */
 const BMRecog = (() => {
@@ -2174,9 +2175,67 @@ function buildClicCalculation(prompt){
   }
   return calculation;
 }
+function evaluationCar(colour){
+  const img=el('img','eval-car');
+  img.src='assets/evaluation/race-car.webp';
+  img.alt='';
+  img.dataset.colour=colour.toLowerCase();
+  return img;
+}
+function evaluationRace(d){
+  const road=el('div','eval-road');
+  road.setAttribute('role','img');
+  road.setAttribute('aria-label',d.lanes.map(colour=>colour+' car, nose at '+[8,6,4,2][d.racers.indexOf(colour)]+' track marks').join('; ')+'. The finish is at the right.');
+  for(const colour of d.lanes){
+    const lane=el('div','eval-lane');
+    const car=el('div','eval-racer');
+    car.style.setProperty('--position',[75,55,35,15][d.racers.indexOf(colour)]+'%');
+    const name=el('span','eval-racer-name',colour);
+    name.dataset.colour=colour.toLowerCase();
+    car.append(evaluationCar(colour),name);
+    lane.append(car);road.append(lane);
+  }
+  const track=el('div','eval-race');
+  track.append(el('div','eval-finish','Finish ⚑'),road);
+  return track;
+}
+function evaluationRuler(length){
+  const scene=el('div','eval-measure');
+  const pencil=el('div','eval-pencil');pencil.style.width=(length*10)+'%';
+  pencil.setAttribute('role','img');pencil.setAttribute('aria-label','A pencil aligned to the zero mark on a ruler');
+  const ruler=el('div','eval-ruler');
+  for(let i=0;i<=10;i++)ruler.append(el('span','eval-tick',String(i)));
+  ruler.append(el('strong','eval-unit','cm'));
+  scene.append(pencil,ruler);
+  return scene;
+}
+function styleEvaluationOption(button,d,value,index){
+  if(d.optionStyle==='car'){
+    button.prepend(evaluationCar(value));
+  }else if(d.optionStyle==='hand'){
+    const hand=el('span','eval-hand','✋');
+    hand.setAttribute('aria-hidden','true');
+    hand.dataset.cuff=value==='Blue cuff'?'blue':'orange';
+    button.replaceChildren(hand,document.createTextNode(value));
+  }else if(d.optionStyle==='height'){
+    const picture=el('span','eval-height',value==='Tree'?'🌳':'🌷');
+    picture.dataset.tall=String(d.heights[index]===100);
+    picture.setAttribute('aria-hidden','true');
+    button.setAttribute('aria-label',value+' · height '+d.heights[index]+' on the chart');
+    button.replaceChildren(picture,document.createTextNode(value));
+  }else if(d.optionStyle==='coin'){
+    const cents=Number(value.split(':')[0]);
+    const coin=el('span','eval-coin',BMDecember.coinLabel(cents));
+    coin.dataset.metal=cents<10?'copper':cents<100?'gold':cents===100?'gold-ring':'silver-ring';
+    coin.setAttribute('aria-hidden','true');
+    button.setAttribute('aria-label',cents>=100?cents/100+' euro':cents+' cents');
+    button.replaceChildren(coin);
+  }
+}
 function buildQ(d,idx){
   const boxes=[];let label='',exp='';
   const {q,sh,ct}=qShell(d.t);
+  if(d.evaluation)q.classList.add('q-evaluation');
   switch(d.t){
     case 'star':{
       sh.style.clipPath=starPoly(12,80);
@@ -2232,7 +2291,7 @@ function buildQ(d,idx){
       box.grade=()=>marked;const lock=box.lock.bind(box);box.lock=()=>{lock();options.querySelectorAll('button').forEach(b=>b.disabled=true);};ct.append(options);break;
     }
     case 'gq':{
-      label=d.q;exp=d.a.replace(/ r/,' remainder ');
+      label=d.q;exp=d.answerText||d.a.replace(/ r/,' remainder ');
       ct.classList.add('structured');
       if(d.order){
         ct.append(el('p','story',d.instruction),buildClicOrder(d,boxes));
@@ -2252,13 +2311,71 @@ function buildQ(d,idx){
       if(d.dots)ct.append(el('div','object-dots',Array.from({length:d.dots},()=>'<span aria-hidden="true">★</span>').join('')));
       if(d.line)ct.append(buildNumberLine(d.line,settings.mode==='practice'));
       if(d.column&&!vertical){const match=d.q.match(/^([\d.]+) ([+−×÷]) ([\d.]+) =$/);if(match)ct.querySelector('p').innerHTML=`<span class="column-sum">${match[1]}<br>${match[2]} ${match[3]}<br><span>────</span></span>`;}
+      if(d.racers)ct.append(evaluationRace(d));
+      if(d.ruler)ct.append(evaluationRuler(d.ruler));
+      if(d.purchase){
+        const item=el('div','eval-purchase');
+        const art=el('span','eval-item');art.dataset.item=d.purchase;
+        art.setAttribute('aria-hidden','true');
+        const tag=el('div','eval-price',d.purchase+' <strong>'+BMDecember.priceLabel(d.coinPrice)+'</strong>');
+        item.append(art,tag);
+        if(d.paid){
+          const paid=el('div','eval-paid','You pay');
+          const coin=el('span','eval-coin',BMDecember.coinLabel(d.paid));coin.dataset.metal='gold';
+          paid.append(coin);item.append(paid);
+        }
+        ct.append(item);
+      }
       if(d.choices){
         const chosen=new Set(),options=el('div','choice-options'),h=el('div');h.hidden=true;
         const box=new Box(h,d.a);let submitted=false;boxes.push(box);ct.append(h);
-        const valid=()=>BMClassic.validChoice(d,chosen);
-        d.choices.forEach(value=>{const button=el('button','btn',value);button.setAttribute('aria-pressed','false');button.onclick=()=>{if(!session.active||box.locked)return;chosen.has(value)?chosen.delete(value):chosen.add(value);button.setAttribute('aria-pressed',String(chosen.has(value)));submitted=false;box.typed='';box.setState('empty');updateDots();};options.append(button);});
-        const check=el('button','btn primary','Confirm selection');check.onclick=()=>{if(!session.active||box.locked)return;submitted=true;box.typed='selected';if(settings.mode==='practice'&&settings.auto)box.setState(valid()?'ok':'bad');updateDots();};
-        box.grade=()=>submitted?valid():false;const lock=box.lock.bind(box);box.lock=()=>{lock();options.querySelectorAll('button').forEach(b=>b.disabled=true);check.disabled=true;};ct.append(options,check);
+        const valid=()=>d.coinPrice?BMDecember.sumCoins([...chosen])===d.coinPrice
+          :d.single?chosen.has(d.a):BMClassic.validChoice(d,chosen);
+        const feedback=el('p','eval-feedback');feedback.setAttribute('role','status');
+        if(d.evaluation)options.classList.add('eval-options','eval-options-'+(d.optionStyle||'text'));
+        function submit(){
+          submitted=true;
+          box.typed=[...chosen].map(value=>d.coinPrice?BMDecember.coinLabel(Number(value.split(':')[0])):value).join(d.coinPrice?' + ':', ');
+          if(settings.mode==='practice'&&settings.auto){
+            box.setState(valid()?'ok':'bad');
+            feedback.textContent=valid()?'Correct!':'Try again.';
+            feedback.dataset.correct=String(valid());
+          }
+          updateDots();
+        }
+        d.choices.forEach((value,i)=>{
+          const button=el('button','btn',d.coinPrice?'':value);
+          button.setAttribute('aria-pressed','false');
+          if(d.optionStyle)styleEvaluationOption(button,d,value,i);
+          button.onclick=()=>{
+            if(!session.active||box.locked)return;
+            if(d.single){
+              chosen.clear();chosen.add(value);
+              for(const peer of options.children)peer.setAttribute('aria-pressed',String(peer===button));
+              submit();return;
+            }
+            chosen.has(value)?chosen.delete(value):chosen.add(value);
+            button.setAttribute('aria-pressed',String(chosen.has(value)));
+            submitted=false;box.typed='';box.setState('empty');feedback.textContent='';
+            if(d.coinPrice)check.disabled=!chosen.size;
+            updateDots();
+          };
+          options.append(button);
+        });
+        const check=el('button','btn primary',d.coinPrice?(settings.mode==='exam'?'Confirm coins':'Check payment'):'Confirm selection');
+        check.disabled=Boolean(d.coinPrice);
+        check.onclick=()=>{if(session.active&&!box.locked)submit();};
+        box.grade=()=>submitted?valid():false;
+        const lock=box.lock.bind(box);
+        box.lock=()=>{lock();for(const button of options.children)button.disabled=true;check.disabled=true;};
+        ct.append(options);
+        if(!d.single)ct.append(check);
+        if(d.evaluation){
+          const revealed=el('p','eval-feedback','Answer: '+d.a);revealed.hidden=true;
+          const reveal=box.reveal.bind(box);
+          box.reveal=value=>{reveal(value);revealed.hidden=!value;};
+          ct.append(feedback,revealed);
+        }
       }else if(d.parts){
         const row=el('div','answer-parts');d.parts.forEach(part=>{const group=el('label','answer-part');group.append(el('span',null,part.label),ans('oval',part.a,boxes,part.label));row.append(group);});ct.append(row);
       }else{
@@ -2288,8 +2405,8 @@ function startClic(spec){
   const data=C.spec?C.spec.mk():buildClicData();
   const st=$('#qstage');st.innerHTML='';
   C.qs=data.map(buildQ);C.qs.forEach(x=>st.append(x.q));C.i=0;C.done=false;
-  $('#clicBack').replaceChildren(el('span',null,UI.i('back')),document.createTextNode(C.journey?'CLIC':'Home'));
-  chips($('#clicChips'),true);$('#clicChips').append(el('span','chip',C.journey?journeyCourse():lvName()));if(!C.spec)$('#clicChips').append(el('span','chip',clicLabel()));if(C.spec)$('#clicChips').append(el('span','chip',C.spec.title));
+  $('#clicBack').replaceChildren(el('span',null,UI.i('back')),document.createTextNode(C.journey?'CLIC':C.spec?'Extra practice':'Home'));
+  chips($('#clicChips'),true);$('#clicChips').append(el('span','chip',C.journey?journeyCourse():C.spec?.id===BMDecember.id?'Year 1':lvName()));if(!C.spec)$('#clicChips').append(el('span','chip',clicLabel()));if(C.spec)$('#clicChips').append(el('span','chip',C.spec.title));
   const dots=$('#dots');dots.innerHTML='';
   C.qs.forEach((x,i)=>{const b=el('button',null,String(i+1));b.addEventListener('click',()=>goQ(i,true));dots.append(b)});
   session.active=true;show('clic');goQ(0,true);
@@ -2365,7 +2482,7 @@ function paintSummary(){
     tile.disabled=status==='blank'||C.assessmentConfirmed;
     tile.append(el('div','qt',`${i+1}. ${x.label}`));
     const row=el('div','inkrow');
-    if(x.d.order)row.append(el('span','clic-order-result',x.boxes[0].typed||'—'));
+    if(x.d.order||(x.d.evaluation&&x.d.choices))row.append(el('span','clic-order-result',x.boxes[0].typed||'—'));
     else x.thumbs.forEach(u=>{const b=el('div','imgbox');const im=new Image();im.src=u;b.append(im);row.append(b)});
     tile.append(row);tile.append(el('div','exp',`Answer: <b>${x.exp}</b>`));
     tile.addEventListener('click',()=>{x.reviewed=true;x.verdict=x.verdict===true?false:true;paintSummary()});
@@ -2373,17 +2490,29 @@ function paintSummary(){
   });
 }
 $('#sumBackQ').addEventListener('click',()=>{show('clic');session.active=false;C.qs.forEach(x=>{x.boxes.forEach(b=>b.locked=true)});goQ(C.qs.length-1,false)});
-$('#sumAgain').addEventListener('click',()=>C.spec?startClic(C.spec):prepareRound('clic'));
+$('#sumAgain').addEventListener('click',()=>C.spec?.id===BMDecember.id?prepareRound('extra',C.spec):C.spec?startClic(C.spec):prepareRound('clic'));
 $('#sumHome').addEventListener('click',()=>{worksheetMode='classic';refreshHome();show('home')});
 
 /* ================= EXTRA PRACTICE ================= */
 const X={tab:null};
+const decemberSpec={id:BMDecember.id,title:BMDecember.title,tab:'y1',mk:()=>BMDecember.build()};
+function openDecemberRoute(){
+  if(location.hash!=='#'+BMDecember.id)return;
+  X.tab='y1';renderExtra();show('extra');
+}
+window.addEventListener('hashchange',openDecemberRoute);
 function renderExtra(){
   $('#resumeExtra').hidden=!(pausedRound?.kind==='clic'&&C.spec&&pausedRound.identity===roundIdentity());
   if(!X.tab)X.tab=settings.level;
   const tabs=$('#xtabs');tabs.innerHTML='';
   MTABS.forEach(([k,n])=>{const b=el('button',null,n);b.setAttribute('aria-pressed',String(X.tab===k));b.addEventListener('click',()=>{X.tab=k;renderExtra()});tabs.append(b)});
   const g=$('#xgrid');g.innerHTML='';
+  if(X.tab==='y1'){
+    const link=el('a','xbtn december-entry',`<span class="xf">${UI.i('practice')}</span><span class="xt">${BMDecember.title}</span><span class="topic-description">Year 1 · ${BMDecember.questionCount} questions · Ordinal numbers, measuring, euro coins and more</span>`);
+    link.href='#'+BMDecember.id;
+    link.addEventListener('click',event=>{event.preventDefault();prepareRound('extra',decemberSpec);});
+    g.append(link);
+  }
   MATH_NODES.filter(n=>(n.tab===X.tab||(n.tab==='y56'&&['y5','y6'].includes(X.tab)))&&!n.bt).forEach(n=>{
     const best=store.get(bestKey('xtra',X.tab,n.id+'-v3',settings.mode),null);
     const b=el('button','xbtn',`<span class="xf">${UI.i(/li|ult/.test(n.id)?'numbers':/pim/.test(n.id)?'mascot':/mully|smile/.test(n.id)?'hero':/jig|mix/.test(n.id)?'games':'practice')}</span><span class="xt">${n.title}</span><span class="topic-description">${n.say}</span>${best==null?'':'<span class="xb">'+UI.i('trophy')+' Best: '+best+'</span>'}`);
@@ -2493,20 +2622,20 @@ $('#addProfile').onclick=()=>{$('#newProfileName').value='';$('#newProfileStatus
 $('#profileCancel').onclick=()=>$('#newProfile').close();
 $('#profileCreate').onclick=()=>{try{profiles.add($('#newProfileName').value);loadProfile();$('#newProfile').close();}catch(error){$('#newProfileStatus').textContent=error.message;}};
 $('#renameProfile').onclick=()=>{try{profiles.rename($('#profileName').value);renderProfiles();$('#profileStatus').textContent='Name saved.';}catch(error){$('#profileStatus').textContent=error.message;}};
-let roundKind='sums',roundMode='practice';
+let roundKind='sums',roundMode='practice',roundSpec=null;
 function setRoundMode(mode){roundMode=mode;$('#roundPractice').setAttribute('aria-pressed',String(mode==='practice'));$('#roundExam').setAttribute('aria-pressed',String(mode==='exam'));}
 function renderRoundTime(){const step=Number($('#timeWheel').value),base=BM_SHEETS[settings.level].seconds,seconds=BMRoundOptions.dialSeconds(step,base);$('#roundTime').textContent=seconds?seconds+' seconds':'No timer';$('#roundTimeDetail').textContent=seconds?(1+step/10).toFixed(1)+'× course default · '+base+' seconds':'Take your time';$('#timeWheel').setAttribute('aria-valuetext',seconds?seconds+' seconds':'No timer');$('#timeDial').style.setProperty('--wheel-angle',(-135+step/11*270)+'deg');}
-function prepareRound(kind){$('#roundExam').disabled=false;cancelSpeech();roundKind=kind;setRoundMode(settings.mode);$('#roundTitle').textContent=kind==='sums'?'Beat That':worksheetMode==='journey'?'CLIC':'Big Maths';$('#roundSubtitle').textContent=(kind==='clic'&&worksheetMode==='journey'?journeyCourse():lvName())+' · '+(kind==='sums'?BM_SHEETS[settings.level].count+' questions':clicLabel());$('#roundTimer').hidden=kind!=='sums';$('#clicTimingNote').hidden=kind==='sums';$('#timeWheel').value=BMRoundOptions.defaultStep(settings.time);renderRoundTime();$('#roundRecognitionNote').textContent=settings.auto?'':'Automatic checking is off. A grown-up will mark answers at the end.';$('#roundSetup').showModal();}
+function prepareRound(kind,spec=null){roundSpec=spec;$('#roundExam').disabled=false;cancelSpeech();roundKind=kind;setRoundMode(settings.mode);$('#roundTitle').textContent=spec?spec.title:kind==='sums'?'Beat That':worksheetMode==='journey'?'CLIC':'Big Maths';$('#roundSubtitle').textContent=spec?'Year 1 · '+BMDecember.questionCount+' questions':(kind==='clic'&&worksheetMode==='journey'?journeyCourse():lvName())+' · '+(kind==='sums'?BM_SHEETS[settings.level].count+' questions':clicLabel());$('#roundTimer').hidden=kind!=='sums';$('#clicTimingNote').hidden=kind==='sums';$('#timeWheel').value=BMRoundOptions.defaultStep(settings.time);renderRoundTime();$('#roundRecognitionNote').textContent=settings.auto?'':'Automatic checking is off. A grown-up will mark answers at the end.';$('#roundSetup').showModal();}
 $('#roundPractice').onclick=()=>setRoundMode('practice');$('#roundExam').onclick=()=>setRoundMode('exam');
 $('#timeWheel').oninput=renderRoundTime;
 $('#timeDial').onpointerdown=event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);turnTimeWheel(event);};
 function turnTimeWheel(event){const rect=$('#timeDial').getBoundingClientRect();const angle=Math.atan2(event.clientX-rect.left-rect.width/2,-(event.clientY-rect.top-rect.height/2))*180/Math.PI;$('#timeWheel').value=Math.round(Math.max(0,Math.min(11,(angle+135)/270*11)));renderRoundTime();}
 $('#timeDial').onpointermove=event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))turnTimeWheel(event);};
 $('#roundCancel').onclick=()=>$('#roundSetup').close();
-$('#roundPlay').onclick=()=>{settings.mode=roundMode;save();const seconds=BMRoundOptions.dialSeconds(Number($('#timeWheel').value),BM_SHEETS[settings.level].seconds);$('#roundSetup').close();if(roundKind==='sums')startSums(seconds);else startClic();};
+$('#roundPlay').onclick=()=>{settings.mode=roundMode;save();const seconds=BMRoundOptions.dialSeconds(Number($('#timeWheel').value),BM_SHEETS[settings.level].seconds);$('#roundSetup').close();if(roundKind==='sums')startSums(seconds);else startClic(roundSpec);};
 
 /* ---------- ajustes y recarga ---------- */
-const APP_VERSION = 'v3.5.8';
+const APP_VERSION = 'v3.5.9';
 try{
   const prevV = localStorage.getItem('bm.app_ver');
   if(prevV !== APP_VERSION){
@@ -2598,10 +2727,11 @@ for(const [id,value] of [['setupPencil','pencil'],['setupKeypad','keypad']])$('#
 $('#setupName').oninput=()=>{$('#setupDone').disabled=!setupInput||!$('#setupName').value.trim();};
 $('#setupDone').onclick=()=>{if(!setupInput||!$('#setupName').value.trim())return;profiles.rename($('#setupName').value);settings.input=setupInput;save();store.set('bm.onboarding.v1',true);$('#firstRun').close();refreshHome();};
 renderInstallHelp();
+openDecemberRoute();
 if(incomingProgress)$('#moveProgress').showModal();else if(!store.get('bm.onboarding.v1',false))$('#firstRun').showModal();
 
 window.__bm={wk,genClic,gBT,startExtra:o=>startClic(o),MATH_NODES,toD,settings,S,C,Box,startSums,startClic,finishSums,finishClic,goQ};
 </script>
-<script src="maths-games.js?v=3.5.8"></script>
+<script src="maths-games.js?v=3.5.9"></script>
 </body>
 </html>
