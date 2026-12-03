@@ -15,8 +15,8 @@ Read the words in the “Voice” column only. Replace bracketed words with the 
 | 05 · Make seven | [number] plus what equals seven? | Three plus what equals seven? |
 | 06 · Subtraction | [first number] minus [second number] | Eighteen minus five |
 | 07 · Left and right | Which hand is on the [left or right]? | Which hand is on the left? / Which hand is on the right? |
-| 08 · Choose an animal | Which animal is just to the [left or right] of the [animal]? | Which animal is just to the right of the dog? |
-| 09 · Describe a position | Is the cat to the left or to the right of the dog? | |
+| 08 · Choose a neighbour | Which [animal or toy] is just to the [left or right] of the [object]? | Which toy is just to the right of the robot? / Which animal is just to the right of the dog? |
+| 09 · Describe a position | Is the [object] to the left or to the right of the [reference object]? | Is the teddy bear to the left or to the right of the rocket? / Is the cat to the left or to the right of the dog? |
 | 10 · Height | Which is [taller or shorter]? | Which is taller? / Which is shorter? |
 | 11 · Measurement | How long is this pencil in centimetres? | |
 | 12 · Order | Tap the numbers from smallest to largest. | |
@@ -24,6 +24,6 @@ Read the words in the “Voice” column only. Replace bracketed words with the 
 | 14 · Name the position | The runner in the [colour] shirt is in which place? | The runner in the red shirt is in which place? |
 | 15 · Last | Who is last? | |
 | 16 · Exact payment | Tap the euro coins you need to pay exactly. | |
-| 17 · Change | The [item] costs [price] cents. You pay with a twenty-cent coin. How much change do you get in cents? | The pencil costs fifteen cents. You pay with a twenty-cent coin. How much change do you get in cents? |
+| 17 · Change | The [item] costs [price] cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back. | The pencil costs fifteen cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back. |
 
-Track 08 uses cat, dog or rabbit. Track 14 uses red, blue, green or purple. Track 17 uses sticker, apple, pencil or notebook and prices from eleven to eighteen cents. Each round generates new combinations. The app currently uses its English reading voice for all 17 prompts.
+Tracks 08 and 09 use cat, dog and rabbit, or robot, rocket, teddy bear and kite. Track 14 uses red, blue, green or purple. Track 17 uses sticker, apple, pencil, notebook, cupcake or paintbrush and prices from eleven to eighteen cents. Each round generates new combinations. The app currently uses its English reading voice for all 17 prompts.

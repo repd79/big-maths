@@ -4,11 +4,15 @@ const BMDecember = (() => {
   const questionCount = 17;
   const colours = ['Red', 'Blue', 'Green', 'Purple'];
   const places = ['First', 'Second', 'Third', 'Last'];
-  const animals = ['Cat', 'Dog', 'Rabbit'];
+  const lineups = [
+    {type:'animal',items:['Cat','Dog','Rabbit']},
+    {type:'toy',items:['Robot','Rocket','Teddy bear','Kite']}
+  ];
   const heightPairs = [
     {taller:'Tree', shorter:'Flower'},
     {taller:'Blue bottle', shorter:'Orange bottle'},
-    {taller:'Horse', shorter:'Cow'}
+    {taller:'Horse', shorter:'Cow'},
+    {taller:'Lighthouse', shorter:'House'}
   ];
   const coinLabel = cents => cents >= 100 ? '€' + cents / 100 : cents + 'c';
   const priceLabel = cents => cents >= 100 ? '€' + (cents / 100).toFixed(2) : coinLabel(cents);
@@ -43,9 +47,11 @@ const BMDecember = (() => {
         {racers, lanes:shuffle(racers), raceKind, optionStyle:reverse?null:'racer'});
     };
     const hands = ['Left hand','Right hand'], handSide = between(0,1);
-    const animalRow = shuffle(animals), animalSide = between(0,1);
-    const relationRow = shuffle(animals);
-    const catPosition = relationRow.indexOf('Cat'), dogPosition = relationRow.indexOf('Dog');
+    const [findGroup,describeGroup] = shuffle(lineups);
+    const findRow = shuffle(findGroup.items).slice(0,3), findSide = between(0,1);
+    const relationRow = shuffle(describeGroup.items).slice(0,3);
+    const [subject, reference] = shuffle(relationRow);
+    const subjectSide = relationRow.indexOf(subject)<relationRow.indexOf(reference)?'Left':'Right';
     const heightPair = pick(heightPairs), shorter = between(0,1);
     const objects = shuffle([heightPair.taller,heightPair.shorter]);
     const size = between(3,9);
@@ -57,18 +63,25 @@ const BMDecember = (() => {
       {price:7, coins:[1,2,2,5,10,20], example:[5,2], item:'sticker'},
       {price:12, coins:[2,2,5,5,10,20], example:[10,2], item:'apple'},
       {price:25, coins:[2,5,5,10,20,50], example:[20,5], item:'pencil'},
-      {price:105, coins:[2,5,10,20,100,200], example:[100,5], item:'notebook'}
+      {price:105, coins:[2,5,10,20,100,200], example:[100,5], item:'notebook'},
+      {price:17, coins:[2,5,5,10,20,50], example:[10,5,2], item:'cupcake'},
+      {price:32, coins:[2,5,10,20,20,50], example:[20,10,2], item:'paintbrush'}
     ];
     const purchase = pick(payOptions);
     const bought = between(11,18);
     const changeItem = pick(payOptions).item;
+    const coinSelection = (target, values) => ({
+      coinTarget:target,
+      choices:shuffle(values.map((value,i)=>value+':'+i)),
+      optionStyle:'coin'
+    });
     const payment = q('pay','Tap the euro coins you need to pay exactly.',
       purchase.example.map(coinLabel).join(' + '), {
+        ...coinSelection(purchase.price,purchase.coins),
         coinPrice:purchase.price,
-        choices:shuffle(purchase.coins.map((value,i)=>value+':'+i)),
-        optionStyle:'coin',
         purchase:purchase.item
       });
+    const change = 20-bought;
 
     return [
       q('addition',a+' + '+b+' =',a+b,{say:a+' plus '+b}),
@@ -80,10 +93,10 @@ const BMDecember = (() => {
       q('bond-seven',pair+' + ? = 7',7-pair,{equationParts:[String(pair),'+',null,'=','7'],say:pair+' plus what equals seven?'}),
       q('subtraction',top+' − '+take+' =',top-take,{say:top+' minus '+take}),
       choice('left-right','Which hand is on the '+(handSide===0?'left':'right')+'?',hands[handSide],hands,{optionStyle:'hand'}),
-      choice('left-right','Which animal is just to the '+(animalSide===0?'left':'right')+' of the '+animalRow[1].toLowerCase()+'?',
-        animalRow[animalSide*2],animalRow,{optionStyle:'animal'}),
-      choice('left-right','Is the cat to the left or to the right of the dog?',
-        catPosition<dogPosition?'Left':'Right',['Left','Right'],{animalScene:relationRow}),
+      choice('left-right','Which '+findGroup.type+' is just to the '+(findSide===0?'left':'right')+' of the '+findRow[1].toLowerCase()+'?',
+        findRow[findSide*2],findRow,{optionStyle:'object'}),
+      choice('left-right','Is the '+subject.toLowerCase()+' to the left or to the right of the '+reference.toLowerCase()+'?',
+        subjectSide,['Left','Right'],{positionScene:relationRow}),
       choice('height','Which is '+(shorter?'shorter':'taller')+'?',shorter?heightPair.shorter:heightPair.taller,
         objects,{heights:objects.map(name=>name===heightPair.taller?100:heightPair.taller==='Horse'?76:51),optionStyle:'height'}),
       q('measurement','How long is this pencil in centimetres?',size,{ruler:size}),
@@ -96,8 +109,8 @@ const BMDecember = (() => {
       race(1,'runner',true),
       race(3,'runner'),
       payment,
-      q('change','The '+changeItem+' costs '+bought+' cents. You pay with a twenty-cent coin. How much change do you get in cents?',20-bought,
-        {purchase:changeItem,coinPrice:bought,paid:20})
+      q('change','The '+changeItem+' costs '+bought+' cents. You pay with a twenty-cent coin. How much change do you get? Tap the coins you should get back.',change,
+        {...coinSelection(change,[1,2,2,5,10,20]),purchase:changeItem,coinPrice:bought,paid:20,answerText:coinLabel(change)})
     ];
   }
   return {id,title,questionCount,build,coinLabel,priceLabel,sumCoins};
