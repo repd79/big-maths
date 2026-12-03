@@ -457,9 +457,9 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
 .worksheet-source{font-size:14px;font-weight:600;color:#665285;text-underline-offset:3px}#setModal .setcard{border:1px solid #d3dfc8;border-radius:26px;box-shadow:0 14px 70px #193f2f30;padding:24px;background:#fafcf6}#setModal h2{font-family:var(--title);font-size:28px;color:#35553b}#setModal .row{padding-bottom:12px;border-bottom:1px solid #e3eadc}#setModal .row>.lab,#setModal .row>label{font-size:17px}.xbtn{border:1px solid #d9e4d0;border-radius:22px;box-shadow:0 4px 0 #dce5d4}.xbtn .xt{color:#35553b}.stats-card{border-width:1px!important;box-shadow:0 14px 70px #193f2f30}#firstRun .install-panel summary{font-weight:650;font-size:16px;cursor:pointer}.brandrow .brand-mascot{transform:scale(1.25)}
 #home #goGames,#home #goExtra{grid-column:auto}.worksheet-choice{display:block}.worksheet-heading{cursor:pointer;list-style:none}.worksheet-heading::-webkit-details-marker{display:none}.worksheet-heading>div{flex:1}.worksheet-change{font-size:13px;font-weight:700;color:#665285;background:#eee8f4;border-radius:9px;padding:7px 9px}.worksheet-options{display:grid;gap:12px;margin-top:14px}.worksheet-choice:not([open]) .worksheet-options{display:none}.worksheet-heading p{margin-bottom:0}.worksheet-choice[open]{box-shadow:0 4px 0 #dce5d4}
 </style>
-<link rel="stylesheet" href="maths-games.css?v=3.5.14">
+<link rel="stylesheet" href="maths-games.css?v=3.5.15">
 <link rel="preload" href="assets/fonts/nunito-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="premium-ui.css?v=3.5.14">
+<link rel="stylesheet" href="premium-ui.css?v=3.5.15">
 </head>
 <body>
 
@@ -468,7 +468,7 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
   <div class="frame"></div>
   <div class="wrap">
     <div class="home-heading"><div class="home-brand"><div class="brandrow"><div class="pipwrap" id="homePip"></div><div class="brand" id="homeBrand"></div></div>
-    <button class="home-ver-pill" id="verBadge" title="Reload latest version">v3.5.14</button></div>
+    <button class="home-ver-pill" id="verBadge" title="Reload latest version">v3.5.15</button></div>
     <div class="settings">
       <div class="profile-course-grid">
       <div class="row"><label class="lab" for="childProfile">Who’s playing?</label><div class="profile-controls"><select id="childProfile" aria-label="Player"></select><button class="btn" id="addProfile" aria-label="Add another child" title="Add another child">+</button></div></div>
@@ -482,11 +482,19 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
     </div>
     </div>
     <button class="btn primary" id="resumeRound" hidden></button>
-    <a class="christmas-home" id="goChristmas" href="#christmas-evaluation">
-      <img src="assets/evaluation/snowy-christmas-tree.webp" alt="">
-      <div><h2>Year 1 Christmas Evaluation</h2><p>17 questions in Practice or Exam mode.</p></div>
-      <span class="play-cue"><span data-i="play"></span>Play</span>
-    </a>
+    <div class="christmas-home">
+      <button class="christmas-tree-tap" id="christmasTreeTap" type="button" aria-label="Tap the Christmas tree">
+        <img src="assets/evaluation/snowy-christmas-tree.webp" alt="">
+        <span class="christmas-peek" id="christmasPeek" aria-hidden="true" hidden>
+          <img src="assets/evaluation/snowman.webp" alt="">
+          <span class="christmas-flurry">❄</span>
+        </span>
+      </button>
+      <a class="christmas-home-link" id="goChristmas" href="#christmas-evaluation">
+        <div><h2>Year 1 Christmas Evaluation</h2><p>17 questions in Practice or Exam mode.</p></div>
+        <span class="play-cue"><span data-i="play"></span>Play</span>
+      </a>
+    </div>
     <div class="play">
       <button class="card-go a" id="goSums"><span class="em" data-i="clock"></span><div><h2>Beat That</h2><p>Answer quick calculations and try to beat your best score. Choose a timer or play at your own pace.</p><span class="card-meta" id="beatDescription"></span></div><span class="card-footer"><span class="best" id="bestSums"></span><span class="play-cue"><span data-i="play"></span>Play</span></span></button>
       <div class="big-maths-choice"><div class="card-go b" id="clicCardIntro"><span class="em" data-i="nums"></span><div><h2>Big Maths</h2><p>Work through ten school-style maths questions, one at a time. Pick the week above.</p></div></div><div class="card-footer big-maths-footer"><span class="best" id="bestClic"></span><button class="play-cue" id="goClic" aria-label="Play Big Maths"><span data-i="play"></span>Play</button></div></div>
@@ -572,6 +580,14 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
   <div class="frame"></div>
   <div class="wrap">
     <div class="sum-head"><h2 class="out">Well done!</h2><div id="sumScore"></div></div>
+    <div id="christmasFinish" class="christmas-finish" hidden>
+      <div class="christmas-finish-scene" aria-hidden="true">
+        <img class="christmas-finish-snowman" src="assets/evaluation/snowman.webp" alt="">
+        <img class="christmas-finish-tree" src="assets/evaluation/snowy-christmas-tree.webp" alt="">
+        <span class="christmas-finish-star">★</span>
+      </div>
+      <span>Happy Christmas!</span>
+    </div>
     <div class="tip" id="sumTip"></div>
     <div class="tiles" id="tiles"></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
@@ -584,6 +600,7 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
 
 
 
+<audio id="christmasBells" preload="none" src="assets/evaluation/christmas-bells.mp3"></audio>
 <dialog class="setup-dialog launch-dialog" id="roundSetup" aria-labelledby="roundTitle">
  <div class="setup-welcome"><img id="roundArt" src="assets/icons/clock.webp" alt=""><h2 id="roundTitle">Ready to play?</h2></div>
  <p id="roundSubtitle"></p>
@@ -624,7 +641,7 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
         <div class="sw"><span class="l" id="lOff">Leave as written</span><label class="switch green"><input type="checkbox" id="swAuto" aria-label="Handwriting recognition"><i></i></label><span class="l" id="lOn">Read my numbers</span></div>
         <div class="hint" id="hintAuto"></div></div>
       <div class="row"><div class="lab">Default timer</div><div class="seg" id="segTime"></div></div>
-  <div class="row"><div class="lab">Version</div><div style="font-weight:900;color:var(--brand-d);display:flex;align-items:center;gap:8px"><span>v3.5.14</span> <span style="font-size:13px;color:#55705a;font-weight:700">(2026-12-03 · Christmas Evaluation)</span></div></div>
+  <div class="row"><div class="lab">Version</div><div style="font-weight:900;color:var(--brand-d);display:flex;align-items:center;gap:8px"><span>v3.5.15</span> <span style="font-size:13px;color:#55705a;font-weight:700">(2026-12-03 · Christmas Evaluation)</span></div></div>
   <div class="row"><div class="lab">Update app</div><div><button class="btn" id="setReload"><span data-i="reload" style="display:inline-flex;width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:6px"></span> Reload newest version</button><div class="hint" style="grid-column:auto;margin-top:6px">Fetches the newest version. Your records are kept.</div></div></div>
   <div class="row"><div class="lab">Records</div><button class="btn warn" id="setReset">Reset my records</button></div>
   <div class="row"><label for="speechVoice">English voice</label><div><select id="speechVoice" style="max-width:100%;font:inherit;padding:12px;border:2px solid var(--brand);border-radius:12px"></select> <button class="btn" id="tryVoice"><span data-i="audio"></span>Try voice</button><p id="voiceNote" class="hint" style="grid-column:auto;margin-top:8px"></p></div></div>
@@ -635,15 +652,15 @@ body.kp-on #sums .frame,body.kp-on #clic .frame{bottom:calc(var(--kph,92px) + 6p
 <div class="modal" id="modal"><div class="card" id="modalCard"></div></div>
 <div class="modal" id="statsModal"><div class="stats-card" id="statsCard"></div></div>
 
-<script src="course-sheets.js?v=3.5.14"></script>
-<script src="classic-sheets.js?v=3.5.14"></script>
-<script src="curriculum.js?v=3.5.14"></script>
-<script src="clic-journey.js?v=3.5.14"></script>
-<script src="december-evaluation.js?v=3.5.14"></script>
-<script src="profiles.js?v=3.5.14"></script>
-<script src="round-options.js?v=3.5.14"></script>
-<script src="progress.js?v=3.5.14"></script>
-<script src="signed-ink.js?v=3.5.14"></script>
+<script src="course-sheets.js?v=3.5.15"></script>
+<script src="classic-sheets.js?v=3.5.15"></script>
+<script src="curriculum.js?v=3.5.15"></script>
+<script src="clic-journey.js?v=3.5.15"></script>
+<script src="december-evaluation.js?v=3.5.15"></script>
+<script src="profiles.js?v=3.5.15"></script>
+<script src="round-options.js?v=3.5.15"></script>
+<script src="progress.js?v=3.5.15"></script>
+<script src="signed-ink.js?v=3.5.15"></script>
 <script>
 /* ===== Reconocedor de dígitos escritos a mano (CNN pequeña entrenada con MNIST + aumentos) ===== */
 const BMRecog = (() => {
@@ -2064,6 +2081,9 @@ $('#statsModal').addEventListener('click',e=>{if(e.target===$('#statsModal'))$('
 
 /* ================= BIG MATHS ================= */
 const C={qs:[],i:0,speakN:0,done:false};
+const christmasBells=$('#christmasBells');
+$('#clic').addEventListener('pointerdown',()=>christmasBells.pause(),{capture:true});
+$('#clic').addEventListener('click',()=>christmasBells.pause(),{capture:true});
 function buildClicData(){
  if(clicLevel()!=='school')return BMContent.buildSet(clicLevel(),worksheetWeek());
  if(classicLevel()!==1)return BMClassic.generate(classicLevel(),worksheetWeek());
@@ -2422,6 +2442,10 @@ function startClic(spec){
   const dots=$('#dots');dots.innerHTML='';
   C.qs.forEach((x,i)=>{const b=el('button',null,String(i+1));b.addEventListener('click',()=>goQ(i,true));dots.append(b)});
   session.active=true;show('clic');goQ(0,true);
+  if(C.spec?.id===BMDecember.id){
+    christmasBells.currentTime=0;
+    christmasBells.play()?.catch(()=>{});
+  }
 }
 function goQ(i,userGesture){
   C.i=i;
@@ -2470,12 +2494,17 @@ function finishClic(){
     if(prev==null||score>prev){store.set(k,score);rec=prev!=null&&score>prev||prev==null&&score>0}
   }
   C.qs.forEach(x=>x.thumbs=x.boxes.map(b=>b.thumb()));
+  const celebration=$('#christmasFinish');
+  celebration.hidden=true;
+  const celebrate=()=>{if(C.spec?.id===BMDecember.id)celebration.hidden=false;};
   paintSummary();show('summary');
   if(rec){
     const card=$('#modalCard');card.className='';card.innerHTML=BRAND.cert(C.spec?'PRACTICE':'CLIC',score10,C.qs.length);
-    const acts=el('div','acts');const a=el('button','btn primary','See my results');a.addEventListener('click',()=>$('#modal').classList.remove('on'));acts.append(a);
+    const acts=el('div','acts');const a=el('button','btn primary','See my results');a.addEventListener('click',()=>{
+      $('#modal').classList.remove('on');celebrate();
+    });acts.append(a);
     $('.cert',card).append(acts);$('#modal').classList.add('on');
-  }
+  }else celebrate();
 }
 function paintSummary(){
   const score=C.qs.filter(x=>x.verdict).length;
@@ -2517,6 +2546,16 @@ function openDecemberRoute(){
 }
 window.addEventListener('hashchange',openDecemberRoute);
 $('#goChristmas').addEventListener('click',event=>{event.preventDefault();prepareRound('extra',decemberSpec);});
+let christmasPeekTimer;
+$('#christmasTreeTap').addEventListener('click',()=>{
+  const peek=$('#christmasPeek');
+  clearTimeout(christmasPeekTimer);
+  peek.hidden=true;
+  void peek.offsetWidth;
+  peek.hidden=false;
+  christmasPeekTimer=setTimeout(()=>{peek.hidden=true;},2000);
+});
+
 function renderExtra(){
   $('#resumeExtra').hidden=!(pausedRound?.kind==='clic'&&C.spec&&C.spec.id!==BMDecember.id&&pausedRound.identity===roundIdentity());
   if(!X.tab)X.tab=settings.level;
@@ -2645,7 +2684,7 @@ $('#roundCancel').onclick=()=>$('#roundSetup').close();
 $('#roundPlay').onclick=()=>{settings.mode=roundMode;save();const seconds=BMRoundOptions.dialSeconds(Number($('#timeWheel').value),BM_SHEETS[settings.level].seconds);$('#roundSetup').close();if(roundKind==='sums')startSums(seconds);else startClic(roundSpec);};
 
 /* ---------- ajustes y recarga ---------- */
-const APP_VERSION = 'v3.5.14';
+const APP_VERSION = 'v3.5.15';
 try{
   const prevV = localStorage.getItem('bm.app_ver');
   if(prevV !== APP_VERSION){
@@ -2742,6 +2781,6 @@ if(incomingProgress)$('#moveProgress').showModal();else if(!store.get('bm.onboar
 
 window.__bm={wk,genClic,gBT,startExtra:o=>startClic(o),MATH_NODES,toD,settings,S,C,Box,startSums,startClic,finishSums,finishClic,goQ};
 </script>
-<script src="maths-games.js?v=3.5.14"></script>
+<script src="maths-games.js?v=3.5.15"></script>
 </body>
 </html>
